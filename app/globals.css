@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 25% 5%;
+    --foreground: 0 0% 98%;
+    --card: 240 20% 9%;
+    --card-foreground: 0 0% 98%;
+    --primary: 262 83% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 12% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 12% 14%;
+    --muted-foreground: 240 8% 62%;
+    --accent: 262 60% 20%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 15% 18%;
+    --input: 240 15% 18%;
+    --ring: 262 83% 66%;
+    --radius: 0.9rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Ambient background: deep space with violet aurora */
+.app-bg {
+  position: relative;
+  background-color: hsl(240 25% 5%);
+  background-image:
+    radial-gradient(60% 50% at 15% 0%, hsla(262, 83%, 40%, 0.28) 0%, transparent 60%),
+    radial-gradient(55% 45% at 95% 10%, hsla(200, 90%, 45%, 0.16) 0%, transparent 55%),
+    radial-gradient(50% 50% at 60% 100%, hsla(291, 70%, 45%, 0.18) 0%, transparent 60%);
+}
+
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(hsla(0, 0%, 100%, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, hsla(0, 0%, 100%, 0.015) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 30%, black, transparent 90%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glass card */
+.glass {
+  background: linear-gradient(
+    160deg,
+    hsla(240, 20%, 14%, 0.75) 0%,
+    hsla(240, 22%, 9%, 0.6) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid hsla(0, 0%, 100%, 0.08);
+  box-shadow:
+    0 1px 0 0 hsla(0, 0%, 100%, 0.06) inset,
+    0 30px 60px -24px hsla(240, 60%, 2%, 0.8);
+}
+
+.glass-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+.glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: hsla(262, 83%, 66%, 0.4);
+  box-shadow:
+    0 1px 0 0 hsla(0, 0%, 100%, 0.08) inset,
+    0 40px 80px -28px hsla(262, 80%, 20%, 0.55);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #fff 0%, #c4b5fd 45%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-border {
+  position: relative;
+  background:
+    linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+    linear-gradient(135deg, hsla(262, 83%, 66%, 0.7), hsla(200, 90%, 60%, 0.35), hsla(291, 70%, 55%, 0.6)) border-box;
+  border: 1.5px solid transparent;
+}
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    hsla(0, 0%, 100%, 0.08) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+}
+.sheen:hover::after {
+  animation: shimmer 1.4s ease;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsla(240, 10%, 30%, 0.6);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(262, 40%, 45%, 0.8);
+  background-clip: content-box;
+}
+
+/* Hide scrollbars/UI helpers during PDF capture */
+.pdf-capturing .no-print {
+  display: none !important;
+}
