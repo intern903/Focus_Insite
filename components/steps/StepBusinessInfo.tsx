@@ -46,7 +46,7 @@ export function StepBusinessInfo({
     data.industry && data.businessType && data.goal && data.challenges.length > 0;
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10">
+    <div className="mx-auto max-w-3xl px-5 py-12">
       <motion.div
         variants={stagger}
         initial="hidden"
@@ -54,17 +54,20 @@ export function StepBusinessInfo({
         className="space-y-6"
       >
         <motion.div variants={item} className="text-center">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Tell us about your business
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-teal">
+            A little context
+          </p>
+          <h2 className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+            Tell us about your <em className="text-gradient">business</em>
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-4 text-lg text-clay">
             A few quick details so the analysis is tailored to you.
           </p>
         </motion.div>
 
         {/* Selects */}
         <motion.div variants={item} className="grid gap-4 sm:grid-cols-2">
-          <div className="glass rounded-2xl p-5">
+          <div className="surface-card rounded-2xl p-5">
             <Label className="mb-2 block">Industry</Label>
             <Select
               value={data.industry}
@@ -82,7 +85,7 @@ export function StepBusinessInfo({
               </SelectContent>
             </Select>
           </div>
-          <div className="glass rounded-2xl p-5">
+          <div className="surface-card rounded-2xl p-5">
             <Label className="mb-2 block">Business Type</Label>
             <Select
               value={data.businessType}
@@ -103,7 +106,7 @@ export function StepBusinessInfo({
         </motion.div>
 
         {/* Goal as chips */}
-        <motion.div variants={item} className="glass rounded-2xl p-5">
+        <motion.div variants={item} className="surface-card rounded-2xl p-5">
           <Label className="mb-3 block">Primary Goal</Label>
           <div className="flex flex-wrap gap-2">
             {GOALS.map((g) => {
@@ -113,10 +116,10 @@ export function StepBusinessInfo({
                   key={g}
                   onClick={() => update({ goal: g })}
                   className={cn(
-                    "rounded-xl border px-3.5 py-2 text-sm font-medium transition-all",
+                    "rounded-full border px-4 py-2 text-sm font-medium transition-all",
                     active
-                      ? "border-primary/50 bg-primary/15 text-foreground shadow-[0_0_20px_-6px_hsl(var(--primary))]"
-                      : "border-white/10 bg-white/[0.02] text-muted-foreground hover:border-white/20 hover:text-foreground"
+                      ? "border-transparent bg-coral text-ink shadow-[0_8px_20px_-10px_rgba(242,132,130,0.7)]"
+                      : "border-hairline bg-cream text-clay hover:border-coral/40 hover:text-ink"
                   )}
                 >
                   {g}
@@ -127,12 +130,10 @@ export function StepBusinessInfo({
         </motion.div>
 
         {/* Challenges multi-select */}
-        <motion.div variants={item} className="glass rounded-2xl p-5">
+        <motion.div variants={item} className="surface-card rounded-2xl p-5">
           <div className="mb-3 flex items-center justify-between">
             <Label>Biggest Challenges</Label>
-            <span className="text-xs text-muted-foreground">
-              Select all that apply
-            </span>
+            <span className="text-xs text-clay">Select all that apply</span>
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {CHALLENGES.map((c) => {
@@ -142,18 +143,18 @@ export function StepBusinessInfo({
                   key={c.label}
                   onClick={() => toggleChallenge(c.label)}
                   className={cn(
-                    "group flex items-center gap-3 rounded-xl border p-3 text-left transition-all",
+                    "group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all",
                     active
-                      ? "border-primary/50 bg-primary/10"
-                      : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                      ? "border-coral/50 bg-blush/30"
+                      : "border-hairline bg-cream hover:border-coral/30"
                   )}
                 >
                   <span
                     className={cn(
-                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors",
+                      "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
                       active
-                        ? "bg-primary/20 text-primary"
-                        : "bg-white/5 text-muted-foreground group-hover:text-foreground"
+                        ? "bg-coral/20 text-coral"
+                        : "bg-warm-white text-clay group-hover:text-ink"
                     )}
                   >
                     <DynamicIcon name={c.icon} className="h-4 w-4" />
@@ -161,7 +162,7 @@ export function StepBusinessInfo({
                   <span
                     className={cn(
                       "flex-1 text-sm font-medium",
-                      active ? "text-foreground" : "text-muted-foreground"
+                      active ? "text-ink" : "text-clay"
                     )}
                   >
                     {c.label}
@@ -170,8 +171,8 @@ export function StepBusinessInfo({
                     className={cn(
                       "flex h-5 w-5 items-center justify-center rounded-md border transition-all",
                       active
-                        ? "border-primary bg-primary text-white"
-                        : "border-white/15"
+                        ? "border-transparent bg-coral text-ink"
+                        : "border-hairline"
                     )}
                   >
                     {active && <Check className="h-3.5 w-3.5" />}
@@ -182,19 +183,16 @@ export function StepBusinessInfo({
           </div>
         </motion.div>
 
-        <motion.div variants={item} className="flex items-center justify-between pt-1">
+        <motion.div
+          variants={item}
+          className="flex items-center justify-between pt-1"
+        >
           <Button variant="ghost" onClick={onBack}>
             <ArrowLeft /> Back
           </Button>
-          <Button
-            variant="gradient"
-            size="lg"
-            onClick={onNext}
-            disabled={!ready}
-            className="group"
-          >
+          <Button size="lg" onClick={onNext} disabled={!ready}>
             Run AI Analysis
-            <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </Button>
         </motion.div>
       </motion.div>

@@ -11,6 +11,10 @@ import {
   HeartHandshake,
   Rocket,
   TrendingUp,
+  TrendingDown,
+  Repeat,
+  Users,
+  Network,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -26,6 +30,10 @@ const MAP: Record<string, LucideIcon> = {
   HeartHandshake,
   Rocket,
   TrendingUp,
+  TrendingDown,
+  Repeat,
+  Users,
+  Network,
   Zap,
 };
 

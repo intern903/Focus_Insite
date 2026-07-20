@@ -4,8 +4,18 @@ A premium, AI-powered business advisor web app. Drop in a website or Google
 Business Profile URL, answer a few quick questions, and get an interactive,
 consultant-grade growth report in ~30 seconds.
 
-Built to feel like Vercel / Linear / Stripe — glassmorphism, gradient accents,
-subtle motion, and visual cards instead of walls of text.
+Styled to match the **Soulful Labs** brand — warm, editorial, and soulful:
+a cream canvas, the coral / amber / sage / blush palette, **Fraunces** display
+serif with italic accent words, **Instrument Sans** body, the four-point star
+mark, pill buttons, and subtle motion instead of walls of text.
+
+## Brand system
+
+- Palette: cream `#f7ede2`, coral `#f28482`, amber `#f6bd60`, blush `#f5cac3`,
+  sage `#84a59d`, ink `#2b211b`, clay `#5a4a42`, warm-white cards `#fffdfa`
+- Fonts: Fraunces (display, with `SOFT`/`WONK` axes) + Instrument Sans (body)
+- Accents: `.text-gradient` coral→amber headings, `.bg-brand-gradient`,
+  `.hero-glow`, `.ink-underline`, film `.grain`, four-point `StarMark`
 
 ## Stack
 

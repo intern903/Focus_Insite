@@ -11,6 +11,7 @@ import {
   Check,
   Loader2,
 } from "lucide-react";
+import StarMark from "@/components/StarMark";
 
 const PHASES = [
   { icon: Brain, text: "Understanding your business…" },
@@ -56,28 +57,26 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
   const Active = PHASES[phase].icon;
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-lg flex-col items-center justify-center px-5 py-14">
+    <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-lg flex-col items-center justify-center px-5 py-14">
+      <div className="pointer-events-none absolute inset-0 -z-10 hero-glow" />
+
       {/* Orb */}
       <div className="relative mb-10 flex h-40 w-40 items-center justify-center">
         <motion.div
-          className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.4),transparent_70%)] blur-xl"
+          className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(246,189,96,0.5),transparent_70%)] blur-xl"
           animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         />
         {[0, 1].map((i) => (
           <motion.span
             key={i}
-            className="absolute rounded-full border border-primary/30"
+            className="absolute rounded-full border border-coral/30"
             style={{ inset: i * 14 }}
             animate={{ rotate: i % 2 ? -360 : 360 }}
-            transition={{
-              duration: 8 + i * 4,
-              repeat: Infinity,
-              ease: "linear",
-            }}
+            transition={{ duration: 8 + i * 4, repeat: Infinity, ease: "linear" }}
           />
         ))}
-        <div className="glass relative flex h-24 w-24 items-center justify-center rounded-full">
+        <div className="surface-card relative flex h-24 w-24 items-center justify-center rounded-full">
           <AnimatePresence mode="wait">
             <motion.div
               key={phase}
@@ -86,7 +85,7 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
               exit={{ scale: 0.4, opacity: 0, rotate: 20 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Active className="h-9 w-9 text-primary" />
+              <Active className="h-9 w-9 text-coral" />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -100,7 +99,7 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.35 }}
-          className="text-center text-xl font-semibold tracking-tight"
+          className="text-center font-display text-2xl font-semibold tracking-tight text-ink"
         >
           {PHASES[phase].text}
         </motion.h3>
@@ -108,14 +107,14 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
 
       {/* Progress bar */}
       <div className="mt-7 w-full">
-        <div className="h-2 w-full overflow-hidden rounded-full bg-white/8">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-hairline">
           <motion.div
-            className="h-full rounded-full bg-[linear-gradient(90deg,#7c3aed,#6366f1,#22d3ee)]"
+            className="h-full rounded-full bg-brand-gradient"
             style={{ width: `${progress}%` }}
             transition={{ ease: "linear" }}
           />
         </div>
-        <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+        <div className="mt-2 flex justify-between text-sm text-clay">
           <span>Analyzing</span>
           <span className="tabular-nums">{progress}%</span>
         </div>
@@ -130,16 +129,16 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
             <motion.div
               key={p.text}
               initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: complete || active ? 1 : 0.35, x: 0 }}
+              animate={{ opacity: complete || active ? 1 : 0.4, x: 0 }}
               className="flex items-center gap-3 text-sm"
             >
               <span
                 className={`flex h-5 w-5 items-center justify-center rounded-full ${
                   complete
-                    ? "bg-primary text-white"
+                    ? "bg-coral text-ink"
                     : active
-                      ? "bg-primary/20 text-primary"
-                      : "bg-white/5 text-muted-foreground"
+                      ? "bg-coral/20 text-coral"
+                      : "bg-hairline text-clay"
                 }`}
               >
                 {complete ? (
@@ -150,11 +149,7 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
                   <span className="h-1.5 w-1.5 rounded-full bg-current" />
                 )}
               </span>
-              <span
-                className={
-                  complete || active ? "text-foreground" : "text-muted-foreground"
-                }
-              >
+              <span className={complete || active ? "text-ink" : "text-clay"}>
                 {p.text.replace("…", "")}
               </span>
             </motion.div>

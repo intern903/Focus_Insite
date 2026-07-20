@@ -1,17 +1,29 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+/*
+ * Display font: Fraunces — warm, characterful serif (the "soulful" part).
+ * Body font: Instrument Sans — clean, precise (the "labs" part).
+ */
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-fraunces",
+  display: "swap",
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT", "WONK"],
+});
+
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Soulful Labs — Business Advisor",
   description:
-    "AI-powered business advisor. Get a premium, instant snapshot of your growth opportunities and the best-fit Soulful Labs service.",
+    "A business-first AI studio. Turn your website into a warm, actionable growth plan in 30 seconds.",
 };
 
 export default function RootLayout({
@@ -20,10 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable}`}>
-      <body className="app-bg min-h-screen font-sans">
-        <div className="relative z-10">{children}</div>
-      </body>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${instrument.variable}`}
+    >
+      <body className="min-h-screen font-sans">{children}</body>
     </html>
   );
 }

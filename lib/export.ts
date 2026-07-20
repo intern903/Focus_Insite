@@ -43,7 +43,7 @@ export async function exportToPdf(
   document.body.classList.add("pdf-capturing");
   try {
     const canvas = await html2canvas(node, {
-      backgroundColor: "#0a0a12",
+      backgroundColor: "#f7ede2",
       scale: Math.min(2, window.devicePixelRatio || 1.5),
       useCORS: true,
       logging: false,

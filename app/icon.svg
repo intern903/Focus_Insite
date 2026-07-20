@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7c3aed"/>
-      <stop offset="1" stop-color="#22d3ee"/>
-    </linearGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="url(#g)"/>
-  <path fill="#fff" d="M16 6l1.8 4.9c.3.9 1 1.6 1.9 1.9L24.6 15l-4.9 1.8c-.9.3-1.6 1-1.9 1.9L16 23.6l-1.8-4.9c-.3-.9-1-1.6-1.9-1.9L7.4 15l4.9-1.8c.9-.3 1.6-1 1.9-1.9L16 6z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <rect width="48" height="48" rx="10" fill="#f7ede2"/>
+  <g>
+    <path d="M24 24 C 24.8 15 25.1 9 24 2.5 C 22.9 9 23.2 15 24 24 Z" fill="#F6BD60"/>
+    <path d="M24 24 C 24.8 15 25.1 9 24 2.5 C 22.9 9 23.2 15 24 24 Z" fill="#F28482" transform="rotate(180 24 24)"/>
+    <path d="M24 24 C 24.7 19 24.9 14.5 24 9.5 C 23.1 14.5 23.3 19 24 24 Z" fill="#F5CAC3" transform="rotate(90 24 24)"/>
+    <path d="M24 24 C 24.7 19 24.9 14.5 24 9.5 C 23.1 14.5 23.3 19 24 24 Z" fill="#84A59D" transform="rotate(270 24 24)"/>
+    <circle cx="24" cy="24" r="1.6" fill="#FFFDFA"/>
+  </g>
 </svg>

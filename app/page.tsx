@@ -82,10 +82,10 @@ export default function Home() {
     setStep(0);
   };
 
-  if (!hydrated) return <div className="min-h-screen" />;
+  if (!hydrated) return <div className="min-h-screen bg-cream" />;
 
   return (
-    <main className="min-h-screen">
+    <main className="grain min-h-screen bg-cream">
       <StepperBar current={step} />
 
       <AnimatePresence mode="wait">
@@ -128,8 +128,8 @@ export default function Home() {
             {...pageTransition}
             className="flex min-h-[calc(100vh-64px)] items-center justify-center"
           >
-            <div className="flex flex-col items-center gap-4 text-muted-foreground">
-              <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary/30 border-t-primary" />
+            <div className="flex flex-col items-center gap-4 text-clay">
+              <div className="h-10 w-10 animate-spin rounded-full border-2 border-hairline border-t-coral" />
               <p className="text-sm">Finalizing your report…</p>
             </div>
           </motion.div>

@@ -34,9 +34,8 @@ export function CircularProgress({
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8b5cf6" />
-            <stop offset="55%" stopColor="#6366f1" />
-            <stop offset="100%" stopColor="#22d3ee" />
+            <stop offset="0%" stopColor="#f28482" />
+            <stop offset="100%" stopColor="#f6bd60" />
           </linearGradient>
         </defs>
         <circle
@@ -44,7 +43,7 @@ export function CircularProgress({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="hsl(240 15% 18%)"
+          stroke="#e4d9cc"
           strokeWidth={stroke}
         />
         <motion.circle
@@ -58,24 +57,18 @@ export function CircularProgress({
           strokeDasharray={circumference}
           initial={{ strokeDashoffset: circumference }}
           animate={{
-            strokeDashoffset:
-              circumference - (progress / 100) * circumference,
+            strokeDashoffset: circumference - (progress / 100) * circumference,
           }}
           transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <div className="flex items-baseline">
-          <CountUp
-            to={value}
-            className="text-4xl font-bold tracking-tight gradient-text"
-          />
-          <span className="ml-0.5 text-lg font-semibold text-muted-foreground">
-
-          </span>
-        </div>
+        <CountUp
+          to={value}
+          className="font-display text-4xl font-semibold tracking-tight text-gradient"
+        />
         {label && (
-          <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-clay">
             {label}
           </span>
         )}

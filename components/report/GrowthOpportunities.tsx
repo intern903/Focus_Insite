@@ -37,11 +37,11 @@ export function GrowthOpportunities({
             variants={card}
             initial="hidden"
             animate="show"
-            className="glass glass-hover sheen group relative flex flex-col overflow-hidden rounded-2xl p-5"
+            className="surface-card card-hover group relative flex flex-col overflow-hidden rounded-2xl p-5"
           >
-            <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-primary/10 blur-2xl transition-opacity group-hover:opacity-80" />
-            <div className="mb-4 flex items-center justify-between">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(135deg,rgba(124,58,237,0.25),rgba(34,211,238,0.15))] text-primary ring-1 ring-white/10">
+            <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-blush/50 blur-2xl transition-opacity group-hover:opacity-90" />
+            <div className="relative mb-4 flex items-center justify-between">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-gradient text-ink shadow-[0_10px_24px_-12px_rgba(242,132,130,0.8)]">
                 <DynamicIcon name={o.icon} className="h-5 w-5" />
               </div>
               <Badge variant={impactVariant(o.impact)}>
@@ -49,10 +49,10 @@ export function GrowthOpportunities({
                 {o.impact} impact
               </Badge>
             </div>
-            <h3 className="text-base font-semibold leading-tight tracking-tight">
+            <h3 className="relative font-display text-lg font-semibold leading-tight tracking-tight text-ink">
               {o.title}
             </h3>
-            <p className="mt-2 text-sm leading-snug text-muted-foreground">
+            <p className="relative mt-2 text-sm leading-snug text-clay">
               {o.description}
             </p>
           </motion.div>

@@ -10,7 +10,6 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { CircularProgress } from "@/components/animated/CircularProgress";
-import { Badge } from "@/components/ui/badge";
 import type { Snapshot, BusinessStage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -41,9 +40,9 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
           variants={card}
           initial="hidden"
           animate="show"
-          className="glass glass-hover rounded-2xl p-5"
+          className="surface-card card-hover rounded-2xl p-5"
         >
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-clay">
             Business Stage
           </p>
           <div className="mt-3 flex items-center justify-between gap-2">
@@ -56,20 +55,20 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
                   className={cn(
                     "flex flex-1 flex-col items-center gap-1.5 rounded-xl border py-3 transition-all",
                     active
-                      ? "border-primary/50 bg-primary/12 shadow-[0_0_24px_-8px_hsl(var(--primary))]"
-                      : "border-white/8 bg-white/[0.02] opacity-55"
+                      ? "border-coral/50 bg-blush/30 shadow-[0_10px_26px_-14px_rgba(242,132,130,0.7)]"
+                      : "border-hairline bg-cream opacity-60"
                   )}
                 >
                   <Icon
                     className={cn(
                       "h-5 w-5",
-                      active ? "text-primary" : "text-muted-foreground"
+                      active ? "text-coral" : "text-clay"
                     )}
                   />
                   <span
                     className={cn(
                       "text-[11px] font-semibold",
-                      active ? "text-foreground" : "text-muted-foreground"
+                      active ? "text-ink" : "text-clay"
                     )}
                   >
                     {s.key}
@@ -78,7 +77,7 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
               );
             })}
           </div>
-          <p className="mt-3 text-sm leading-snug text-muted-foreground">
+          <p className="mt-3 text-sm leading-snug text-clay">
             {snapshot.summary}
           </p>
         </motion.div>
@@ -89,17 +88,17 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
           variants={card}
           initial="hidden"
           animate="show"
-          className="glass glass-hover flex items-center gap-5 rounded-2xl p-5"
+          className="surface-card card-hover flex items-center gap-5 rounded-2xl p-5"
         >
           <CircularProgress value={snapshot.maturity} label="Score" />
           <div>
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-clay">
               AI &amp; Digital Maturity
             </p>
-            <p className="mt-1.5 text-lg font-semibold leading-tight">
+            <p className="mt-1.5 font-display text-lg font-semibold leading-tight text-ink">
               {snapshot.maturityLabel}
             </p>
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-sm text-clay">
               How ready you are to compound with AI.
             </p>
           </div>
@@ -111,11 +110,11 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
           variants={card}
           initial="hidden"
           animate="show"
-          className="glass glass-hover rounded-2xl p-5"
+          className="surface-card card-hover rounded-2xl p-5"
         >
           <div className="mb-3 flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <CheckCircle2 className="h-4 w-4 text-sage" />
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-clay">
               Strengths
             </p>
           </div>
@@ -123,12 +122,10 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
             {snapshot.strengths.map((s, i) => (
               <div
                 key={i}
-                className="flex items-start gap-2.5 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] px-3 py-2.5"
+                className="flex items-start gap-2.5 rounded-xl border border-sage/25 bg-sage/10 px-3 py-2.5"
               >
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-                <span className="text-sm leading-snug text-foreground/90">
-                  {s}
-                </span>
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage" />
+                <span className="text-sm leading-snug text-ink/90">{s}</span>
               </div>
             ))}
           </div>
@@ -140,11 +137,11 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
           variants={card}
           initial="hidden"
           animate="show"
-          className="glass glass-hover rounded-2xl p-5"
+          className="surface-card card-hover rounded-2xl p-5"
         >
           <div className="mb-3 flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-amber-400" />
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <AlertTriangle className="h-4 w-4 text-[#c88a2e]" />
+            <p className="text-xs font-medium uppercase tracking-[0.16em] text-clay">
               Bottlenecks
             </p>
           </div>
@@ -152,12 +149,10 @@ export function BusinessSnapshot({ snapshot }: { snapshot: Snapshot }) {
             {snapshot.bottlenecks.map((s, i) => (
               <div
                 key={i}
-                className="flex items-start gap-2.5 rounded-xl border border-amber-400/15 bg-amber-400/[0.06] px-3 py-2.5"
+                className="flex items-start gap-2.5 rounded-xl border border-amber/40 bg-amber/12 px-3 py-2.5"
               >
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
-                <span className="text-sm leading-snug text-foreground/90">
-                  {s}
-                </span>
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />
+                <span className="text-sm leading-snug text-ink/90">{s}</span>
               </div>
             ))}
           </div>
@@ -176,11 +171,11 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-4 flex items-center gap-3">
-      <span className="text-xs font-bold tabular-nums text-primary/70">
-        {index}
-      </span>
-      <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      <div className="h-px flex-1 bg-gradient-to-r from-white/12 to-transparent" />
+      <span className="text-xs font-bold tabular-nums text-coral">{index}</span>
+      <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
+        {title}
+      </h2>
+      <div className="h-px flex-1 bg-gradient-to-r from-hairline to-transparent" />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
+import StarMark from "@/components/StarMark";
 import { cn } from "@/lib/utils";
 
 const STEPS = ["Website", "Business", "Analysis", "Report"];
@@ -9,22 +10,20 @@ const STEPS = ["Website", "Business", "Analysis", "Report"];
 export function StepperBar({ current }: { current: number }) {
   const pct = (current / (STEPS.length - 1)) * 100;
   return (
-    <div className="no-print sticky top-0 z-40 border-b border-white/5 bg-background/60 backdrop-blur-xl">
+    <div className="no-print sticky top-0 z-40 border-b border-hairline bg-cream/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-5xl items-center gap-4 px-5 py-3.5">
-        <div className="flex items-center gap-2 pr-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[linear-gradient(135deg,#7c3aed,#6366f1)] shadow-lg shadow-primary/30">
-            <Sparkles className="h-4 w-4 text-white" />
-          </div>
-          <span className="hidden text-sm font-semibold tracking-tight sm:block">
-            Soulful Labs
+        <div className="flex items-center gap-2.5 pr-2">
+          <StarMark className="h-8 w-8 shrink-0" />
+          <span className="hidden font-display text-lg font-semibold tracking-tight text-ink sm:block">
+            Soulful&nbsp;Labs
           </span>
         </div>
 
         <div className="relative flex flex-1 items-center justify-between">
           {/* track */}
-          <div className="absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-white/8" />
+          <div className="absolute left-0 right-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-hairline" />
           <motion.div
-            className="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-[linear-gradient(90deg,#7c3aed,#22d3ee)]"
+            className="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-brand-gradient"
             initial={false}
             animate={{ width: `${pct}%` }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -39,19 +38,14 @@ export function StepperBar({ current }: { current: number }) {
               >
                 <motion.div
                   initial={false}
-                  animate={{
-                    scale: active ? 1.15 : 1,
-                    backgroundColor: done
-                      ? "rgb(124,58,237)"
-                      : active
-                        ? "rgb(99,102,241)"
-                        : "hsl(240 15% 14%)",
-                  }}
+                  animate={{ scale: active ? 1.12 : 1 }}
                   className={cn(
-                    "flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-semibold",
-                    done || active
-                      ? "border-transparent text-white shadow-lg shadow-primary/30"
-                      : "border-white/10 text-muted-foreground"
+                    "flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-semibold transition-colors",
+                    done
+                      ? "border-transparent bg-brand-gradient text-ink shadow-[0_6px_18px_-8px_rgba(242,132,130,0.7)]"
+                      : active
+                        ? "border-transparent bg-coral text-ink shadow-[0_6px_18px_-8px_rgba(242,132,130,0.7)]"
+                        : "border-hairline bg-warm-white text-clay"
                   )}
                 >
                   {done ? <Check className="h-3.5 w-3.5" /> : i + 1}
@@ -59,11 +53,7 @@ export function StepperBar({ current }: { current: number }) {
                 <span
                   className={cn(
                     "hidden text-[11px] font-medium transition-colors sm:block",
-                    active
-                      ? "text-foreground"
-                      : done
-                        ? "text-primary/80"
-                        : "text-muted-foreground"
+                    active ? "text-ink" : done ? "text-coral" : "text-clay"
                   )}
                 >
                   {label}
