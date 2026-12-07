@@ -10,6 +10,14 @@ export const INDUSTRIES = [
   "Finance & Fintech",
   "Manufacturing",
   "Hospitality & Travel",
+  "Non-profit",
+  "Media / Community",
+  "Pets / Animals",
+  "Arts & Entertainment",
+  "Fitness & Sports",
+  "Beauty & Personal Care",
+  "Home & Trades",
+  "Automotive",
   "Other",
 ];
 
