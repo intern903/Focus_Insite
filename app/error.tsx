@@ -21,7 +21,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="app-bg flex min-h-screen items-center justify-center px-5">
+    <main className="flex min-h-screen items-center justify-center bg-cream px-5">
       <div
         className="w-full max-w-md rounded-3xl border border-hairline bg-warm-white p-8 text-center shadow-[0_24px_48px_-16px_rgba(43,33,27,0.14)]"
         style={{ background: "#fffdfa", borderColor: "#e4d9cc", color: "#2b211b" }}
