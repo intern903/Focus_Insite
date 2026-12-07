@@ -96,7 +96,7 @@ export function OpportunityCard({
       <Evidence text={opp.evidence} />
 
       {/* mini-plan */}
-      {opp.plan.length > 0 && (
+      {Array.isArray(opp.plan) && opp.plan.length > 0 && (
         <ol className="relative mt-4 space-y-2 border-t border-hairline pt-3">
           {opp.plan.map((step, i) => (
             <li key={i} className="flex items-start gap-2.5 text-sm text-ink/90">

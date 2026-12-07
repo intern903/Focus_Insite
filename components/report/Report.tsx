@@ -10,6 +10,7 @@ import { QuickWins } from "./QuickWins";
 import { ActionPlan } from "./ActionPlan";
 import { GrowthOpportunities } from "./GrowthOpportunities";
 import { RecommendedService } from "./RecommendedService";
+import { SectionBoundary } from "./SectionBoundary";
 import { buildShareUrl, exportToPdf } from "@/lib/export";
 import { useCheckedActions } from "@/lib/useCheckedActions";
 import { simulate } from "@/lib/score";
@@ -161,29 +162,39 @@ export function Report({
           </div>
         </motion.header>
 
-        <QuickWins actions={quickWins} checked={checked} toggle={toggle} />
+        <SectionBoundary name="quick wins">
+          <QuickWins actions={quickWins} checked={checked} toggle={toggle} />
+        </SectionBoundary>
 
-        <BusinessSnapshot
-          snapshot={report.snapshot}
-          basisNote={report.basis.note}
-          simSubScores={sim.subScores}
-          simOverall={sim.overall}
-        />
+        <SectionBoundary name="business snapshot">
+          <BusinessSnapshot
+            snapshot={report.snapshot}
+            basisNote={report.basis.note}
+            simSubScores={sim.subScores}
+            simOverall={sim.overall}
+          />
+        </SectionBoundary>
 
-        <ActionPlan
-          actions={report.actions}
-          subScores={report.snapshot.subScores}
-          checked={checked}
-          toggle={toggle}
-          reset={reset}
-          baseOverall={sim.base}
-          simOverall={sim.overall}
-          potentialOverall={sim.potential}
-        />
+        <SectionBoundary name="action plan">
+          <ActionPlan
+            actions={report.actions}
+            subScores={report.snapshot.subScores}
+            checked={checked}
+            toggle={toggle}
+            reset={reset}
+            baseOverall={sim.base}
+            simOverall={sim.overall}
+            potentialOverall={sim.potential}
+          />
+        </SectionBoundary>
 
-        <GrowthOpportunities report={report} />
+        <SectionBoundary name="growth opportunities">
+          <GrowthOpportunities report={report} />
+        </SectionBoundary>
 
-        <RecommendedService service={report.service} />
+        <SectionBoundary name="recommended service">
+          <RecommendedService service={report.service} />
+        </SectionBoundary>
       </div>
 
       {/* Footer actions */}

@@ -37,7 +37,7 @@ export function RecommendedService({ service }: { service: Service }) {
                 {service.reason}
               </p>
 
-              {service.why.length > 0 && (
+              {Array.isArray(service.why) && service.why.length > 0 && (
                 <div className="mt-4 max-w-xl rounded-2xl border border-hairline bg-cream/70 p-4">
                   <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-clay">
                     <Target className="h-3.5 w-3.5 text-coral" />
@@ -70,7 +70,7 @@ export function RecommendedService({ service }: { service: Service }) {
                 Expected Outcome
               </p>
               <div className="space-y-3">
-                {service.outcomes.map((o, i) => (
+                {(service.outcomes || []).map((o, i) => (
                   <motion.div
                     key={o}
                     initial={{ opacity: 0, x: 10 }}

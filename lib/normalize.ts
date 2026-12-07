@@ -32,10 +32,32 @@ function clampNum(v: unknown, fb: number, min = 0, max = 100): number {
   return Math.max(min, Math.min(max, Math.round(n)));
 }
 
-function oneOf<T extends string>(v: unknown, allowed: readonly T[], fb: T): T {
-  return typeof v === "string" && (allowed as readonly string[]).includes(v)
-    ? (v as T)
-    : fb;
+/** Case-insensitive enum match — respects the model's value, canonicalizing it. */
+function oneOf<T extends string>(
+  v: unknown,
+  allowed: readonly T[],
+  fb: T,
+  field?: string
+): T {
+  if (typeof v === "string") {
+    const needle = v.trim().toLowerCase();
+    const hit = allowed.find((a) => a.toLowerCase() === needle);
+    if (hit) return hit;
+    if (needle && field) warnFallback(field, v);
+  }
+  return fb;
+}
+
+/** Debug log when an unexpected API value is replaced by a fallback. */
+function warnFallback(field: string, value: unknown) {
+  try {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[report] unexpected value for "${field}": ${JSON.stringify(value)} — using fallback`
+    );
+  } catch {
+    /* ignore */
+  }
 }
 
 const IMPACTS: Impact[] = ["High", "Medium", "Low"];

@@ -61,7 +61,8 @@ export function BusinessSnapshot({
           </p>
           <div className="mt-3 flex items-center justify-between gap-2">
             {STAGES.map((s) => {
-              const active = s.key === snapshot.stage;
+              const active =
+                s.key.toLowerCase() === String(snapshot.stage ?? "").toLowerCase();
               const Icon = s.icon;
               return (
                 <div
