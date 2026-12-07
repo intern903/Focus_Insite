@@ -308,7 +308,7 @@ const BN_BANK: Record<string, BnTemplate> = {
     theme: "leads",
     make: (v) => ({
       title: `Not enough ${v.leadsPlural}`,
-      summary: `Your ${v.pipeline} is too thin to hit your ${v.growth} goal.`,
+      summary: `Too few ${v.leadsPlural} are coming in to hit your ${v.growth} goal.`,
       why: "Not enough qualified traffic is reaching a clear next step.",
       firstStep: "Add one lead magnet or clear CTA to your highest-traffic page.",
       effort: "Medium",
