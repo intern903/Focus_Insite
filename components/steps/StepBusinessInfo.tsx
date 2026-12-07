@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { cn } from "@/lib/utils";
 import { INDUSTRIES, BUSINESS_TYPES, GOALS, CHALLENGES } from "@/lib/options";
@@ -42,8 +43,13 @@ export function StepBusinessInfo({
     update({ challenges: Array.from(set) });
   };
 
+  const needsOther = data.industry === "Other";
   const ready =
-    data.industry && data.businessType && data.goal && data.challenges.length > 0;
+    data.industry &&
+    (!needsOther || (data.industryOther || "").trim().length > 1) &&
+    data.businessType &&
+    data.goal &&
+    data.challenges.length > 0;
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-12">
@@ -84,6 +90,18 @@ export function StepBusinessInfo({
                 ))}
               </SelectContent>
             </Select>
+            {needsOther && (
+              <div className="mt-3">
+                <Input
+                  value={data.industryOther || ""}
+                  onChange={(e) => update({ industryOther: e.target.value })}
+                  placeholder="Tell us your industry…"
+                  aria-label="Your industry"
+                  maxLength={60}
+                  autoFocus
+                />
+              </div>
+            )}
           </div>
           <div className="surface-card rounded-2xl p-5">
             <Label className="mb-2 block">Business Type</Label>

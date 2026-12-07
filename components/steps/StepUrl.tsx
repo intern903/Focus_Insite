@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Globe, Sparkles, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, Globe, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import StarMark from "@/components/StarMark";
@@ -20,10 +20,12 @@ export function StepUrl({
   value,
   onChange,
   onNext,
+  onExample,
 }: {
   value: string;
   onChange: (v: string) => void;
   onNext: () => void;
+  onExample?: () => void;
 }) {
   const [touched, setTouched] = useState(false);
   const valid = value.trim().length > 3 && value.includes(".");
@@ -107,21 +109,35 @@ export function StepUrl({
         </p>
       )}
 
+      {onExample && (
+        <motion.button
+          type="button"
+          custom={4}
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          onClick={onExample}
+          className="ink-underline mt-5 text-sm font-medium text-clay transition-colors hover:text-coral"
+        >
+          See an example report →
+        </motion.button>
+      )}
+
       <motion.div
-        custom={4}
+        custom={5}
         variants={fadeUp}
         initial="hidden"
         animate="show"
         className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-clay"
       >
         <span className="inline-flex items-center gap-1.5">
-          <Zap className="h-4 w-4 text-coral" /> Instant analysis
+          <Globe className="h-4 w-4 text-coral" /> Reads your homepage &amp; profile
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="h-4 w-4 text-sage" /> No signup needed
+          <Zap className="h-4 w-4 text-amber" /> ~30 seconds, no signup
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Sparkles className="h-4 w-4 text-amber" /> Consultant-grade
+          <ShieldCheck className="h-4 w-4 text-sage" /> 3 growth moves + action plan
         </span>
       </motion.div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Brain,
   Globe,
@@ -10,51 +10,71 @@ import {
   FileText,
   Check,
   Loader2,
+  Eye,
 } from "lucide-react";
-import StarMark from "@/components/StarMark";
+import type { AnalysisReport } from "@/lib/types";
 
 const PHASES = [
   { icon: Brain, text: "Understanding your business…" },
-  { icon: Globe, text: "Analyzing website…" },
+  { icon: Globe, text: "Reading your website…" },
   { icon: Lightbulb, text: "Identifying AI opportunities…" },
   { icon: TrendingUp, text: "Finding growth opportunities…" },
   { icon: FileText, text: "Building your report…" },
 ];
 
-export function StepAnalysis({ onDone }: { onDone: () => void }) {
+const MIN_MS = 3800;
+
+/**
+ * Loading experience tied to the real pipeline: it advances through the actual
+ * stages and does not finish until the analysis response has arrived. Once the
+ * report is in, it reveals one real thing found on the site before handing off.
+ */
+export function StepAnalysis({
+  report,
+  onDone,
+}: {
+  report: AnalysisReport | null;
+  onDone: () => void;
+}) {
   const [phase, setPhase] = useState(0);
   const [progress, setProgress] = useState(0);
+  const reduce = useReducedMotion();
   const doneRef = useRef(false);
+  const reportRef = useRef(report);
+  reportRef.current = report;
 
   useEffect(() => {
-    const perPhase = 900;
-    const total = perPhase * PHASES.length;
     const start = performance.now();
-
-    const phaseTimer = setInterval(() => {
-      setPhase((p) => Math.min(p + 1, PHASES.length - 1));
-    }, perPhase);
-
     let raf = 0;
     const tick = (now: number) => {
-      const p = Math.min((now - start) / total, 1);
-      setProgress(Math.round(p * 100));
-      if (p < 1) {
-        raf = requestAnimationFrame(tick);
-      } else if (!doneRef.current) {
+      const elapsed = now - start;
+      const t = Math.min(elapsed / MIN_MS, 1);
+      const p = Math.floor(t * (PHASES.length - 1));
+      setPhase(reportRef.current ? PHASES.length - 1 : p);
+
+      const ready = !!reportRef.current && elapsed >= MIN_MS;
+      setProgress(ready ? 100 : Math.min(94, Math.round(t * 94)));
+
+      if (ready && !doneRef.current) {
         doneRef.current = true;
-        setTimeout(onDone, 350);
+        // hold on the "found" reveal briefly, then hand off
+        setTimeout(onDone, reduce ? 150 : 1100);
+        return;
       }
+      raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-
-    return () => {
-      clearInterval(phaseTimer);
-      cancelAnimationFrame(raf);
-    };
-  }, [onDone]);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const Active = PHASES[phase].icon;
+  const observed = report?.basis.observed ?? [];
+  const foundLine = report
+    ? report.basis.readable && observed.length
+      ? observed[0]
+      : "We couldn't read the site — building from your answers."
+    : "";
 
   return (
     <div className="relative mx-auto flex min-h-[calc(100vh-64px)] max-w-lg flex-col items-center justify-center px-5 py-14">
@@ -64,7 +84,7 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
       <div className="relative mb-10 flex h-40 w-40 items-center justify-center">
         <motion.div
           className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(246,189,96,0.5),transparent_70%)] blur-xl"
-          animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
+          animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         />
         {[0, 1].map((i) => (
@@ -72,7 +92,7 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
             key={i}
             className="absolute rounded-full border border-coral/30"
             style={{ inset: i * 14 }}
-            animate={{ rotate: i % 2 ? -360 : 360 }}
+            animate={reduce ? undefined : { rotate: i % 2 ? -360 : 360 }}
             transition={{ duration: 8 + i * 4, repeat: Infinity, ease: "linear" }}
           />
         ))}
@@ -91,7 +111,6 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
         </div>
       </div>
 
-      {/* Message */}
       <AnimatePresence mode="wait">
         <motion.h3
           key={phase}
@@ -110,8 +129,8 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
         <div className="h-2 w-full overflow-hidden rounded-full bg-hairline">
           <motion.div
             className="h-full rounded-full bg-brand-gradient"
-            style={{ width: `${progress}%` }}
-            transition={{ ease: "linear" }}
+            animate={{ width: `${progress}%` }}
+            transition={{ ease: "linear", duration: 0.2 }}
           />
         </div>
         <div className="mt-2 flex justify-between text-sm text-clay">
@@ -120,41 +139,22 @@ export function StepAnalysis({ onDone }: { onDone: () => void }) {
         </div>
       </div>
 
-      {/* Checklist */}
-      <div className="mt-8 w-full space-y-2">
-        {PHASES.map((p, i) => {
-          const complete = i < phase;
-          const active = i === phase;
-          return (
+      {/* One real thing found on the site */}
+      <div className="mt-6 min-h-[48px] w-full">
+        <AnimatePresence>
+          {foundLine && (
             <motion.div
-              key={p.text}
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: complete || active ? 1 : 0.4, x: 0 }}
-              className="flex items-center gap-3 text-sm"
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex items-start gap-2 rounded-xl border border-sage/30 bg-sage/10 px-3.5 py-3 text-sm text-ink/90"
             >
-              <span
-                className={`flex h-5 w-5 items-center justify-center rounded-full ${
-                  complete
-                    ? "bg-coral text-ink"
-                    : active
-                      ? "bg-coral/20 text-coral"
-                      : "bg-hairline text-clay"
-                }`}
-              >
-                {complete ? (
-                  <Check className="h-3 w-3" />
-                ) : active ? (
-                  <Loader2 className="h-3 w-3 animate-spin" />
-                ) : (
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                )}
-              </span>
-              <span className={complete || active ? "text-ink" : "text-clay"}>
-                {p.text.replace("…", "")}
+              <Eye className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
+              <span>
+                <span className="font-semibold text-[#4d6b62]">Found:</span> {foundLine}
               </span>
             </motion.div>
-          );
-        })}
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

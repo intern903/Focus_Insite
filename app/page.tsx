@@ -8,12 +8,15 @@ import { StepBusinessInfo } from "@/components/steps/StepBusinessInfo";
 import { StepAnalysis } from "@/components/steps/StepAnalysis";
 import { Report } from "@/components/report/Report";
 import { analyze } from "@/lib/analyzer";
+import { normalizeReport } from "@/lib/normalize";
 import { decodeReport } from "@/lib/export";
+import { exampleReport } from "@/lib/example";
 import type { AnalysisReport, BusinessInput } from "@/lib/types";
 
 const EMPTY: BusinessInput = {
   url: "",
   industry: "",
+  industryOther: "",
   businessType: "",
   goal: "",
   challenges: [],
@@ -31,19 +34,31 @@ export default function Home() {
   const [data, setData] = useState<BusinessInput>(EMPTY);
   const [report, setReport] = useState<AnalysisReport | null>(null);
   const [sharedView, setSharedView] = useState(false);
+  const [exampleView, setExampleView] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
-  // Load a shared report from ?r= on mount
+  // Load a shared report from ?r= on mount (normalized so old/partial links are safe).
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const r = params.get("r");
-    if (r) {
-      const decoded = decodeReport(r);
-      if (decoded) {
-        setReport(decoded);
-        setSharedView(true);
-        setStep(3);
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const r = params.get("r");
+      if (r) {
+        const decoded = decodeReport(r);
+        if (decoded) {
+          const fallback = analyze({
+            url: (decoded as any)?.business?.url || "",
+            industry: "",
+            businessType: "",
+            goal: "",
+            challenges: [],
+          });
+          setReport(normalizeReport(decoded, fallback));
+          setSharedView(true);
+          setStep(3);
+        }
       }
+    } catch {
+      /* ignore malformed links */
     }
     setHydrated(true);
   }, []);
@@ -52,8 +67,8 @@ export default function Home() {
     setData((d) => ({ ...d, ...patch }));
 
   const runAnalysis = async () => {
+    setReport(null);
     setStep(2);
-    // Kick off the request in parallel with the loading animation.
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -62,14 +77,21 @@ export default function Home() {
       });
       if (res.ok) {
         const { report } = await res.json();
-        setReport(report);
+        // normalize defensively against a client-side fallback
+        setReport(normalizeReport(report, analyze(data)));
         return;
       }
       throw new Error("bad response");
     } catch {
-      // Robust client-side fallback so the app never dead-ends.
+      // Client-side fallback so the app never dead-ends.
       setReport(analyze(data));
     }
+  };
+
+  const showExample = () => {
+    setReport(exampleReport());
+    setExampleView(true);
+    setStep(3);
   };
 
   const restart = () => {
@@ -79,6 +101,7 @@ export default function Home() {
     setData(EMPTY);
     setReport(null);
     setSharedView(false);
+    setExampleView(false);
     setStep(0);
   };
 
@@ -95,6 +118,7 @@ export default function Home() {
               value={data.url}
               onChange={(v) => update({ url: v })}
               onNext={() => setStep(1)}
+              onExample={showExample}
             />
           </motion.div>
         )}
@@ -112,26 +136,18 @@ export default function Home() {
 
         {step === 2 && (
           <motion.div key="analysis" {...pageTransition}>
-            <StepAnalysis onDone={() => setStep(3)} />
+            <StepAnalysis report={report} onDone={() => setStep(3)} />
           </motion.div>
         )}
 
         {step === 3 && report && (
           <motion.div key="report" {...pageTransition}>
-            <Report report={report} onRestart={restart} shared={sharedView} />
-          </motion.div>
-        )}
-
-        {step === 3 && !report && (
-          <motion.div
-            key="finalizing"
-            {...pageTransition}
-            className="flex min-h-[calc(100vh-64px)] items-center justify-center"
-          >
-            <div className="flex flex-col items-center gap-4 text-clay">
-              <div className="h-10 w-10 animate-spin rounded-full border-2 border-hairline border-t-coral" />
-              <p className="text-sm">Finalizing your report…</p>
-            </div>
+            <Report
+              report={report}
+              onRestart={restart}
+              shared={sharedView}
+              example={exampleView}
+            />
           </motion.div>
         )}
       </AnimatePresence>
