@@ -1,37 +1,48 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  Download,
-  Share2,
-  Check,
-  Globe,
-  RefreshCw,
-  Loader2,
-} from "lucide-react";
+import { Download, Share2, Check, Globe, RefreshCw, Loader2, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StarMark from "@/components/StarMark";
 import { BusinessSnapshot } from "./BusinessSnapshot";
+import { QuickWins } from "./QuickWins";
+import { ActionPlan } from "./ActionPlan";
 import { GrowthOpportunities } from "./GrowthOpportunities";
 import { RecommendedService } from "./RecommendedService";
 import { buildShareUrl, exportToPdf } from "@/lib/export";
+import { useCheckedActions } from "@/lib/useCheckedActions";
+import { simulate } from "@/lib/score";
 import type { AnalysisReport } from "@/lib/types";
 
 export function Report({
   report,
   onRestart,
   shared = false,
+  example = false,
 }: {
   report: AnalysisReport;
   onRestart?: () => void;
   shared?: boolean;
+  example?: boolean;
 }) {
   const captureRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
-  const [shareState, setShareState] = useState<"idle" | "copied" | "shared">(
-    "idle"
+  const [shareState, setShareState] = useState<"idle" | "copied" | "shared">("idle");
+
+  const reportKey = `${report.business.domain}:${report.generatedAt}`;
+  const { checked, toggle, reset } = useCheckedActions(reportKey);
+  const sim = useMemo(
+    () => simulate(report.snapshot.subScores, report.actions, checked),
+    [report.snapshot.subScores, report.actions, checked]
   );
+  const quickWins = report.actions.filter((a) => a.quickWin);
+
+  const dateStr = new Date(report.generatedAt).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
 
   const handleDownload = async () => {
     if (!captureRef.current) return;
@@ -76,88 +87,112 @@ export function Report({
     }
   };
 
+  const domainHref = report.business.url
+    ? report.business.url
+    : report.business.domain.startsWith("http")
+      ? report.business.domain
+      : `https://${report.business.domain}`;
+
   return (
     <div className="mx-auto max-w-5xl px-5 pb-16 pt-6">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div className="flex items-center gap-3">
-          <StarMark className="h-12 w-12" />
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                {report.business.name}
-              </h1>
-              <span className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-sage/15 px-2 py-0.5 text-[10px] font-semibold text-[#4d6b62]">
-                <span className="h-1.5 w-1.5 rounded-full bg-sage" />
-                Analyzed
-              </span>
-            </div>
-            <a
-              href={
-                report.business.domain.startsWith("http")
-                  ? report.business.domain
-                  : `https://${report.business.domain}`
-              }
-              target="_blank"
-              rel="noreferrer"
-              className="ink-underline mt-0.5 inline-flex items-center gap-1.5 text-sm text-clay transition-colors hover:text-coral"
-            >
-              <Globe className="h-3.5 w-3.5" />
-              {report.business.domain}
-            </a>
-          </div>
-        </div>
+      {/* Action bar (not captured) */}
+      <div className="no-print mb-4 flex items-center justify-end gap-2">
+        {example && (
+          <span className="mr-auto rounded-full border border-amber/50 bg-amber/15 px-3 py-1 text-xs font-semibold text-[#976a12]">
+            Example report
+          </span>
+        )}
+        <Button variant="outline" size="sm" onClick={handleShare}>
+          {shareState === "idle" ? (
+            <Share2 className="h-4 w-4" />
+          ) : (
+            <Check className="h-4 w-4 text-sage" />
+          )}
+          {shareState === "copied" ? "Link copied" : shareState === "shared" ? "Shared" : "Share"}
+        </Button>
+        <Button size="sm" onClick={handleDownload} disabled={downloading}>
+          {downloading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Download className="h-4 w-4" />
+          )}
+          {downloading ? "Preparing…" : "Download PDF"}
+        </Button>
+      </div>
 
-        <div className="no-print flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={handleShare}>
-            {shareState === "idle" ? (
-              <Share2 className="h-4 w-4" />
-            ) : (
-              <Check className="h-4 w-4 text-sage" />
-            )}
-            {shareState === "copied"
-              ? "Link copied"
-              : shareState === "shared"
-                ? "Shared"
-                : "Share"}
-          </Button>
-          <Button size="sm" onClick={handleDownload} disabled={downloading}>
-            {downloading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Download className="h-4 w-4" />
-            )}
-            {downloading ? "Preparing…" : "Download PDF"}
-          </Button>
-        </div>
-      </motion.div>
-
-      {/* Captured area */}
+      {/* Captured area (report header + all sections) */}
       <div ref={captureRef} className="space-y-9 rounded-2xl bg-cream">
-        <BusinessSnapshot snapshot={report.snapshot} />
-        <GrowthOpportunities opportunities={report.opportunities} />
+        {/* Report header (#11) — name, URL, date; in PDF too */}
+        <motion.header
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col gap-3 border-b border-hairline pb-5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-center gap-3">
+            <StarMark className="h-12 w-12" />
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                  {report.business.name}
+                </h1>
+                <span className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-sage/15 px-2 py-0.5 text-[10px] font-semibold text-[#4d6b62]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-sage" />
+                  Analyzed
+                </span>
+              </div>
+              <a
+                href={domainHref}
+                target="_blank"
+                rel="noreferrer"
+                className="ink-underline mt-0.5 inline-flex items-center gap-1.5 text-sm text-clay transition-colors hover:text-coral"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                {report.business.domain}
+              </a>
+            </div>
+          </div>
+          <div className="flex items-center gap-1.5 text-sm text-clay sm:flex-col sm:items-end sm:gap-0">
+            <span className="flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5" />
+              {dateStr}
+            </span>
+            <span className="text-xs text-clay/70">Soulful Labs · Business Advisor</span>
+          </div>
+        </motion.header>
+
+        <QuickWins actions={quickWins} checked={checked} toggle={toggle} />
+
+        <BusinessSnapshot
+          snapshot={report.snapshot}
+          basisNote={report.basis.note}
+          simSubScores={sim.subScores}
+          simOverall={sim.overall}
+        />
+
+        <ActionPlan
+          actions={report.actions}
+          subScores={report.snapshot.subScores}
+          checked={checked}
+          toggle={toggle}
+          reset={reset}
+          baseOverall={sim.base}
+          simOverall={sim.overall}
+          potentialOverall={sim.potential}
+        />
+
+        <GrowthOpportunities report={report} />
+
         <RecommendedService service={report.service} />
       </div>
 
       {/* Footer actions */}
       <div className="no-print mt-10 flex flex-col items-center justify-between gap-3 border-t border-hairline pt-6 sm:flex-row">
-        <p className="text-xs text-clay">
-          Generated by Soulful Labs AI ·{" "}
-          {new Date(report.generatedAt).toLocaleDateString(undefined, {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
-        </p>
+        <p className="text-xs text-clay">Generated by Soulful Labs AI · {dateStr}</p>
         {onRestart && (
           <Button variant="ghost" size="sm" onClick={onRestart}>
             <RefreshCw className="h-4 w-4" />
-            {shared ? "Analyze my business" : "Start over"}
+            {shared || example ? "Analyze my business" : "Start over"}
           </Button>
         )}
       </div>

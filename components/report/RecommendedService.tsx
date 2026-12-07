@@ -1,20 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Calendar, ArrowRight } from "lucide-react";
+import { Check, Calendar, ArrowRight, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import StarMark from "@/components/StarMark";
 import { SectionHeader } from "./BusinessSnapshot";
+import { BOOKING_URL } from "@/lib/site";
 import type { RecommendedService as Service } from "@/lib/types";
-
-// Every "Book a call" CTA points here — swap for your real booking link.
-const BOOKING_URL = "https://soulful-labs-website.onrender.com/contact";
 
 export function RecommendedService({ service }: { service: Service }) {
   return (
     <section>
-      <SectionHeader index="03" title="Recommended Soulful Labs Service" />
+      <SectionHeader index="04" title="Recommended Soulful Labs Service" />
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -26,7 +24,7 @@ export function RecommendedService({ service }: { service: Service }) {
           <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 left-10 h-48 w-48 rounded-full bg-blush/40 blur-3xl" />
 
-          <div className="relative grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-center">
+          <div className="relative grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-start">
             <div>
               <Badge variant="glow" className="mb-3">
                 <StarMark className="h-3.5 w-3.5" />
@@ -38,6 +36,23 @@ export function RecommendedService({ service }: { service: Service }) {
               <p className="mt-3 max-w-xl text-base leading-relaxed text-clay">
                 {service.reason}
               </p>
+
+              {service.why.length > 0 && (
+                <div className="mt-4 max-w-xl rounded-2xl border border-hairline bg-cream/70 p-4">
+                  <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-clay">
+                    <Target className="h-3.5 w-3.5 text-coral" />
+                    Why this one
+                  </p>
+                  <ul className="space-y-1.5">
+                    {service.why.map((w, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm text-ink/90">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
+                        <span className="leading-snug">{w}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <Button
                 size="lg"

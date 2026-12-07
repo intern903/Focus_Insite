@@ -161,6 +161,25 @@
   display: none !important;
 }
 
+/* html2canvas can't render `background-clip: text`, so gradient text (incl. the
+   score number) comes out invisible. During capture, paint it a solid brand
+   colour so every on-screen element appears in the PDF. */
+.pdf-capturing .text-gradient,
+.pdf-capturing .text-gradient-bright {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #c85a4f !important;
+  -webkit-text-fill-color: #c85a4f !important;
+}
+
+/* Keep the accent-italic weight while solid */
+.pdf-capturing .text-gradient em,
+.pdf-capturing .text-gradient-bright em {
+  color: #c85a4f !important;
+  -webkit-text-fill-color: #c85a4f !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

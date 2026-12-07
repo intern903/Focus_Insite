@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { CountUp } from "./CountUp";
+import { animate, useReducedMotion } from "framer-motion";
 
+/**
+ * Animated score ring. Counts up on first view and re-animates smoothly when
+ * `value` changes (e.g. the Action-plan simulator raising the potential score).
+ */
 export function CircularProgress({
   value,
   size = 148,
@@ -16,14 +19,33 @@ export function CircularProgress({
   label?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [progress, setProgress] = useState(0);
+  const reduce = useReducedMotion();
+  const [progress, setProgress] = useState(0); // drives the ring
+  const [display, setDisplay] = useState(0); // the number
+  const started = useRef(false);
+
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
 
   useEffect(() => {
-    if (inView) setProgress(value);
-  }, [inView, value]);
+    if (reduce) {
+      setProgress(value);
+      setDisplay(value);
+      return;
+    }
+    const from = started.current ? display : 0;
+    started.current = true;
+    const controls = animate(from, value, {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => {
+        setProgress(v);
+        setDisplay(Math.round(v));
+      },
+    });
+    return () => controls.stop();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value, reduce]);
 
   return (
     <div
@@ -46,7 +68,7 @@ export function CircularProgress({
           stroke="#e4d9cc"
           strokeWidth={stroke}
         />
-        <motion.circle
+        <circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
@@ -55,18 +77,13 @@ export function CircularProgress({
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          animate={{
-            strokeDashoffset: circumference - (progress / 100) * circumference,
-          }}
-          transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+          strokeDashoffset={circumference - (progress / 100) * circumference}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <CountUp
-          to={value}
-          className="font-display text-4xl font-semibold tracking-tight text-gradient"
-        />
+        <span className="font-display text-4xl font-semibold tracking-tight text-gradient">
+          {display}
+        </span>
         {label && (
           <span className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-clay">
             {label}
