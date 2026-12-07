@@ -1,6 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  getRetries,
+  clearInputStore,
+  setPending,
+  isPending,
+  MAX_RETRIES,
+} from "@/lib/inputStore";
 
 /**
  * Branded, recoverable error boundary. Catches any client exception in the app
@@ -19,6 +26,21 @@ export default function Error({
     // eslint-disable-next-line no-console
     console.error("Report advisor error:", error);
   }, [error]);
+
+  const exhausted = getRetries() >= MAX_RETRIES;
+  const canResume = isPending();
+
+  const tryAgain = () => {
+    // Keep the resume flag set so the remounted app re-runs the same analysis
+    // with the preserved inputs; reset() clears the error boundary.
+    setPending(true);
+    reset();
+  };
+
+  const startOver = () => {
+    clearInputStore();
+    window.location.assign("/");
+  };
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-cream px-5">
@@ -44,27 +66,30 @@ export default function Error({
           className="text-xl font-semibold tracking-tight"
           style={{ fontFamily: "var(--font-fraunces), Georgia, serif" }}
         >
-          Something went sideways
+          {exhausted ? "Still having trouble" : "Something went sideways"}
         </h1>
         <p className="mt-2 text-sm" style={{ color: "#5a4a42" }}>
-          The report hit an unexpected snag. Your inputs are safe — give it another
-          try.
+          {exhausted
+            ? "We've tried a couple of times and it's still not working. Start over, or try a different website."
+            : "The report hit an unexpected snag. Your inputs are safe — give it another try."}
         </p>
         <div className="mt-6 flex items-center justify-center gap-3">
+          {!exhausted && (
+            <button
+              onClick={tryAgain}
+              className="rounded-full px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
+              style={{ background: "#f28482", color: "#2b211b" }}
+            >
+              {canResume ? "Try again" : "Reload"}
+            </button>
+          )}
           <button
-            onClick={reset}
-            className="rounded-full px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
-            style={{ background: "#f28482", color: "#2b211b" }}
-          >
-            Try again
-          </button>
-          <a
-            href="/"
+            onClick={startOver}
             className="rounded-full border px-5 py-2.5 text-sm font-medium"
             style={{ borderColor: "rgba(43,33,27,0.25)", color: "#2b211b" }}
           >
             Start over
-          </a>
+          </button>
         </div>
         {(error?.message || error?.digest) && (
           <details className="mt-5 text-left">

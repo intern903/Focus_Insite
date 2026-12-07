@@ -11,6 +11,16 @@ import { analyze } from "@/lib/analyzer";
 import { normalizeReport } from "@/lib/normalize";
 import { decodeReport } from "@/lib/export";
 import { exampleReport } from "@/lib/example";
+import {
+  saveInput,
+  loadInput,
+  setPending,
+  isPending,
+  getRetries,
+  setRetries,
+  clearInputStore,
+  MAX_RETRIES,
+} from "@/lib/inputStore";
 import type { AnalysisReport, BusinessInput } from "@/lib/types";
 
 const EMPTY: BusinessInput = {
@@ -37,7 +47,8 @@ export default function Home() {
   const [exampleView, setExampleView] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
-  // Load a shared report from ?r= on mount (normalized so old/partial links are safe).
+  // On mount: a shared ?r= report wins; otherwise restore saved inputs and, if an
+  // analysis was interrupted (e.g. by an error-boundary remount), auto-resume it.
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -55,36 +66,69 @@ export default function Home() {
           setReport(normalizeReport(decoded, fallback));
           setSharedView(true);
           setStep(3);
+          setHydrated(true);
+          return;
+        }
+      }
+      const saved = loadInput();
+      if (saved) {
+        setData(saved);
+        if (isPending()) {
+          const retries = getRetries();
+          if (retries < MAX_RETRIES) {
+            setRetries(retries + 1);
+            setHydrated(true);
+            void runAnalysis(saved); // resume the same request, show loading
+            return;
+          }
+          // Too many attempts — stop auto-retrying, land on the form with inputs kept.
+          setPending(false);
+          setStep(1);
         }
       }
     } catch {
-      /* ignore malformed links */
+      /* ignore malformed links / storage */
     }
     setHydrated(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const update = (patch: Partial<BusinessInput>) =>
-    setData((d) => ({ ...d, ...patch }));
+  // Once a report has rendered successfully, the attempt is done: clear resume state.
+  useEffect(() => {
+    if (step === 3 && report && !sharedView && !exampleView) {
+      setPending(false);
+      setRetries(0);
+    }
+  }, [step, report, sharedView, exampleView]);
 
-  const runAnalysis = async () => {
+  const update = (patch: Partial<BusinessInput>) =>
+    setData((d) => {
+      const next = { ...d, ...patch };
+      saveInput(next);
+      return next;
+    });
+
+  const runAnalysis = async (input: BusinessInput = data) => {
     setReport(null);
     setStep(2);
+    saveInput(input);
+    setPending(true); // mark "in progress" so an interrupted attempt can resume
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(input),
       });
       if (res.ok) {
         const { report } = await res.json();
         // normalize defensively against a client-side fallback
-        setReport(normalizeReport(report, analyze(data)));
+        setReport(normalizeReport(report, analyze(input)));
         return;
       }
       throw new Error("bad response");
     } catch {
       // Client-side fallback so the app never dead-ends.
-      setReport(analyze(data));
+      setReport(analyze(input));
     }
   };
 
@@ -98,6 +142,7 @@ export default function Home() {
     if (typeof window !== "undefined") {
       window.history.replaceState(null, "", window.location.pathname);
     }
+    clearInputStore();
     setData(EMPTY);
     setReport(null);
     setSharedView(false);
@@ -128,7 +173,7 @@ export default function Home() {
             <StepBusinessInfo
               data={data}
               update={update}
-              onNext={runAnalysis}
+              onNext={() => runAnalysis()}
               onBack={() => setStep(0)}
             />
           </motion.div>
