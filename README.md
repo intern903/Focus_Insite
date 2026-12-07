@@ -31,13 +31,27 @@ mark, pill buttons, and subtle motion instead of walls of text.
 2. **Business** — industry, business type, primary goal, biggest challenges (multi-select)
 3. **Analysis** — animated loading experience with changing status messages
 4. **Report** — an interactive dashboard, not a document:
-   - **Business Snapshot** — stage, animated AI & digital maturity ring, strengths, bottlenecks
-   - **Top 3 Growth Opportunities** — icon cards with impact badges
-   - **Recommended Soulful Labs Service** — featured card with outcomes + CTA
+   - **Report header** — business name, URL, date (in the PDF too)
+   - **Quick wins this week** — 3 checkable actions with a "N of 3 done" counter
+   - **Business Snapshot** — stage, animated maturity ring with a 4-part score
+     breakdown (Website · Automation · Retention · Data), strengths, and an
+     expandable bottleneck accordion — each finding carries a "We noticed…"
+     line grounded in the actual site
+   - **Your Action Plan** — a live score simulator: tick actions and the overall
+     score + relevant sub-score rise; sort by Easiest / Highest impact; progress
+     saved per-report in `localStorage`
+   - **Top 3 Growth Opportunities** — each with a 3-step mini-plan, a suggested
+     tool, and an inline **"Ask a follow-up"** Q&A
+   - **Recommended Soulful Labs Service** — featured card with a "Why this one"
+     tied to the user's findings, outcomes, and CTA
 
-The report can be **downloaded as PDF** and **shared** via a link (Web Share API
-with clipboard fallback). Shared links encode the report, so recipients see the
-exact same dashboard.
+Findings are grounded in the submitted website: the server reads it and derives
+real signals. If the site can't be read, the report falls back gracefully and is
+labelled as based on the form answers only.
+
+The report can be **downloaded as PDF** (the score number and every section
+render) and **shared** via a link (Web Share API with clipboard fallback).
+Shared links encode the report, so recipients see the exact same dashboard.
 
 ## Getting started
 
@@ -54,12 +68,16 @@ npm run build && npm run start
 
 ## AI / analysis engine
 
-Analysis runs server-side at `POST /api/analyze`. It is powered by a
-deterministic, consultant-grade engine (`lib/analyzer.ts`) that maps the user's
-inputs to a specific, scannable report — so the app always returns a great
-result with no external dependency.
+Analysis runs server-side at `POST /api/analyze`, which (1) reads the submitted
+site (`lib/siteFetch.ts`), (2) drafts the report with a deterministic,
+consultant-grade engine (`lib/analyzer.ts`) grounded in those signals, and
+(3) optionally refines the copy with an LLM, always re-validating the result
+(`lib/normalize.ts`). Follow-up questions go to `POST /api/ask` (rate-limited,
+length-limited, with an on-topic offline fallback). The deterministic path means
+the app always returns a complete, tailored report with no external dependency.
 
-To layer an LLM on top for even sharper copy, set a valid Anthropic key:
+To layer an LLM on top for sharper copy and site-grounded evidence, set a valid
+Anthropic key:
 
 ```bash
 # .env.local
