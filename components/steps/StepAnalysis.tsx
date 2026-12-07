@@ -32,16 +32,27 @@ const MIN_MS = 3800;
 export function StepAnalysis({
   report,
   onDone,
+  domain,
 }: {
   report: AnalysisReport | null;
   onDone: () => void;
+  domain?: string;
 }) {
   const [phase, setPhase] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [slow, setSlow] = useState(false);
   const reduce = useReducedMotion();
   const doneRef = useRef(false);
   const reportRef = useRef(report);
   reportRef.current = report;
+
+  // "Taking longer than usual" message if the response is slow to arrive.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (!reportRef.current) setSlow(true);
+    }, 14000);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const start = performance.now();
@@ -69,6 +80,9 @@ export function StepAnalysis({
   }, []);
 
   const Active = PHASES[phase].icon;
+  // Name the site being read during the "website" phase.
+  const phaseText =
+    phase === 1 && domain ? `Reading ${domain}…` : PHASES[phase].text;
   const observed = report?.basis.observed ?? [];
   const foundLine = report
     ? report.basis.readable && observed.length
@@ -113,16 +127,22 @@ export function StepAnalysis({
 
       <AnimatePresence mode="wait">
         <motion.h3
-          key={phase}
+          key={phaseText}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.35 }}
-          className="text-center font-display text-2xl font-semibold tracking-tight text-ink"
+          className="max-w-full break-words text-center font-display text-2xl font-semibold tracking-tight text-ink"
         >
-          {PHASES[phase].text}
+          {phaseText}
         </motion.h3>
       </AnimatePresence>
+
+      {slow && !report && (
+        <p className="mt-3 text-center text-sm text-clay">
+          This is taking a little longer than usual — hang tight.
+        </p>
+      )}
 
       {/* Progress bar */}
       <div className="mt-7 w-full">

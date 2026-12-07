@@ -57,6 +57,7 @@ export function RecommendedService({ service }: { service: Service }) {
               <Button
                 size="lg"
                 className="mt-6"
+                data-pdf-link={BOOKING_URL}
                 onClick={() => window.open(BOOKING_URL, "_blank")}
               >
                 <Calendar className="h-4 w-4" />

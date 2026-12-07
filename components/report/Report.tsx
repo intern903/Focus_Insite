@@ -205,6 +205,12 @@ export function Report({
         <SectionBoundary name="recommended service">
           <RecommendedService service={report.service} />
         </SectionBoundary>
+
+        {/* Disclaimer — part of the captured area so it appears in the PDF */}
+        <p className="border-t border-hairline pt-5 text-center text-xs leading-relaxed text-clay/80">
+          Based on publicly available website information and your answers. Generated
+          by Soulful Labs · {dateStr}. This report is guidance, not a guarantee.
+        </p>
       </div>
 
       {/* Footer actions */}

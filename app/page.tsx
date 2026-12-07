@@ -113,11 +113,15 @@ export default function Home() {
     setStep(2);
     saveInput(input);
     setPending(true); // mark "in progress" so an interrupted attempt can resume
+    // Client-side timeout so the loading screen can't hang forever.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 28000);
     try {
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(input),
+        signal: controller.signal,
       });
       if (res.ok) {
         const { report } = await res.json();
@@ -127,10 +131,25 @@ export default function Home() {
       }
       throw new Error("bad response");
     } catch {
-      // Client-side fallback so the app never dead-ends.
+      // Timeout or failure → client-side fallback so the app never dead-ends.
       setReport(analyze(input));
+    } finally {
+      clearTimeout(timer);
     }
   };
+
+  const currentDomain = (() => {
+    try {
+      const u = data.url.trim();
+      if (!u) return undefined;
+      return new URL(/^https?:\/\//i.test(u) ? u : `https://${u}`).hostname.replace(
+        /^www\./,
+        ""
+      );
+    } catch {
+      return undefined;
+    }
+  })();
 
   const showExample = () => {
     setReport(exampleReport());
@@ -181,7 +200,7 @@ export default function Home() {
 
         {step === 2 && (
           <motion.div key="analysis" {...pageTransition}>
-            <StepAnalysis report={report} onDone={() => setStep(3)} />
+            <StepAnalysis report={report} onDone={() => setStep(3)} domain={currentDomain} />
           </motion.div>
         )}
 

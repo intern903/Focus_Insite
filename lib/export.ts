@@ -55,19 +55,34 @@ export async function exportToPdf(
     const pageH = pdf.internal.pageSize.getHeight();
     const imgW = pageW;
     const imgH = (canvas.height * imgW) / canvas.width;
-
-    let heightLeft = imgH;
-    let position = 0;
     const imgData = canvas.toDataURL("image/jpeg", 0.92);
 
-    pdf.addImage(imgData, "JPEG", 0, position, imgW, imgH);
-    heightLeft -= pageH;
+    // Total pages (guard against a trailing near-blank page from rounding).
+    const pages = Math.max(1, Math.ceil((imgH - 0.5) / pageH));
+    for (let i = 0; i < pages; i++) {
+      if (i > 0) pdf.addPage();
+      pdf.addImage(imgData, "JPEG", 0, -i * pageH, imgW, imgH);
+    }
 
-    while (heightLeft > 0) {
-      position -= pageH;
-      pdf.addPage();
-      pdf.addImage(imgData, "JPEG", 0, position, imgW, imgH);
-      heightLeft -= pageH;
+    // Make [data-pdf-link] elements (e.g. "Book a Strategy Call") clickable.
+    try {
+      const nodeRect = node.getBoundingClientRect();
+      const pxToMm = pageW / nodeRect.width;
+      node.querySelectorAll<HTMLElement>("[data-pdf-link]").forEach((el) => {
+        const url = el.getAttribute("data-pdf-link");
+        if (!url) return;
+        const r = el.getBoundingClientRect();
+        const xMm = (r.left - nodeRect.left) * pxToMm;
+        const yMm = (r.top - nodeRect.top) * pxToMm;
+        const wMm = r.width * pxToMm;
+        const hMm = r.height * pxToMm;
+        const page = Math.floor(yMm / pageH);
+        if (page < 0 || page >= pages) return;
+        pdf.setPage(page + 1);
+        pdf.link(xMm, yMm - page * pageH, wMm, hMm, { url });
+      });
+    } catch {
+      /* link overlay is best-effort */
     }
 
     pdf.save(fileName);
