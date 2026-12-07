@@ -179,8 +179,25 @@ function evidenceFor(theme: Theme, s?: SiteSignals): string {
       if (!s.description)
         return "Without a meta description, your pitch is missing where it counts.";
       return "Your messaging is present but could be sharper.";
+    case "automation":
+      // Not directly visible, but observable proxies hint at manual effort.
+      if (!s.hasBooking && !s.hasForm)
+        return "No booking or forms were found, so enquiries likely need manual follow-up.";
+      if (!s.hasChat)
+        return "No automation or chat was visible, so routine questions are handled by hand.";
+      return "Your site has some self-serve pieces — more could be automated behind them.";
+    case "retention":
+      if (!s.hasForm && !s.social.length)
+        return "No email capture or social links were found, so there's little to bring visitors back.";
+      if (!s.hasChat)
+        return "No post-visit touchpoint (chat or capture) was obvious for staying in touch.";
+      return "You have channels to reach people again — a lifecycle flow would use them.";
+    case "scaling":
+      if (s.wordCount && s.wordCount < 200)
+        return "Your homepage is light on detail, which can slow down scaling trust.";
+      return "Your site covers the basics; repeatable systems would help it scale.";
     default:
-      return ""; // automation / scaling / retention aren't visible from the site
+      return "";
   }
 }
 
@@ -239,8 +256,13 @@ function strengthsFor(input: BusinessInputLike, s?: SiteSignals): Strength[] {
     texts.push("A story that supporters want to share");
   else texts.push("A digital-first model that scales efficiently");
 
-  const pos = positiveEvidence(s);
-  return texts.slice(0, 3).map((text, i) => ({ text, evidence: pos[i] || "" }));
+  // When the site is readable, give every strength an observed evidence line:
+  // prefer positive signals, then fall back to any observed fact.
+  const pool =
+    s && s.readable ? [...positiveEvidence(s), ...s.observed] : [];
+  return texts
+    .slice(0, 3)
+    .map((text, i) => ({ text, evidence: pool[i] || "" }));
 }
 
 // ── bottlenecks (expandable) ────────────────────────────────────────────────

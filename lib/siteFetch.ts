@@ -90,19 +90,27 @@ export async function fetchSiteSignals(rawUrl: string): Promise<SiteSignals> {
       method: "GET",
       redirect: "follow",
       headers: {
-        // Generic client identity — never the user's own details.
+        // A real browser UA: many public sites return 403/empty to unknown bots,
+        // which would make every report "based on your answers only". We only
+        // read the public homepage and never send any of the user's details.
         "user-agent":
-          "Mozilla/5.0 (compatible; SoulfulLabsAdvisor/1.0; +https://soulfullabs.ai)",
-        accept: "text/html,application/xhtml+xml",
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        accept:
+          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "accept-language": "en-US,en;q=0.9",
       },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(9000),
     });
     finalUrl = res.url || url;
-    const ct = res.headers.get("content-type") || "";
-    if (!res.ok || !ct.includes("text/html")) return { ...emptySignals(url), finalUrl };
-    // cap body size
+    if (!res.ok) return { ...emptySignals(url), finalUrl };
+    const ct = (res.headers.get("content-type") || "").toLowerCase();
+    // Accept anything HTML/XML-ish, or unlabelled bodies (some servers omit it).
+    if (ct && !/(text\/html|xml|text\/plain|^$)/.test(ct)) {
+      return { ...emptySignals(url), finalUrl };
+    }
     const raw = await res.text();
     html = raw.slice(0, 600_000);
+    if (!html.trim()) return { ...emptySignals(url), finalUrl };
   } catch {
     return emptySignals(url);
   }

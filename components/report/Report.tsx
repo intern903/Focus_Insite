@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Download, Share2, Check, Globe, RefreshCw, Loader2, Calendar } from "lucide-react";
+import { Download, Share2, Check, Globe, RefreshCw, Loader2, Calendar, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StarMark from "@/components/StarMark";
 import { BusinessSnapshot } from "./BusinessSnapshot";
@@ -161,6 +161,16 @@ export function Report({
             <span className="text-xs text-clay/70">Soulful Labs · Business Advisor</span>
           </div>
         </motion.header>
+
+        {!report.basis.readable && (
+          <div className="flex items-start gap-2.5 rounded-2xl border border-amber/40 bg-amber/10 px-4 py-3">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#c88a2e]" aria-hidden="true" />
+            <p className="text-sm leading-snug text-ink/90">
+              We couldn&apos;t read much from this site, so this report relies on your
+              answers. Add a reachable public URL for site-specific evidence.
+            </p>
+          </div>
+        )}
 
         <SectionBoundary name="quick wins">
           <QuickWins actions={quickWins} checked={checked} toggle={toggle} />
