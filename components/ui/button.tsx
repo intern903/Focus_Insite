@@ -8,16 +8,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // primary: solid coral with ink text; the soul gradient blooms on hover
+        // primary: the marigold pill with ink text (the brand's clickable shape)
         default:
-          "bg-coral text-ink shadow-coral hover:bg-brand-gradient hover:shadow-[0_16px_40px_-10px_rgba(246,189,96,0.65)] hover:-translate-y-0.5",
+          "bg-marigold text-ink shadow-coral hover:brightness-[1.04] hover:shadow-[0_16px_40px_-10px_rgba(246,178,28,0.6)] hover:-translate-y-0.5",
         gradient:
-          "bg-coral text-ink shadow-coral hover:bg-brand-gradient hover:shadow-[0_16px_40px_-10px_rgba(246,189,96,0.65)] hover:-translate-y-0.5",
+          "bg-marigold text-ink shadow-coral hover:brightness-[1.04] hover:shadow-[0_16px_40px_-10px_rgba(246,178,28,0.6)] hover:-translate-y-0.5",
         outline:
-          "border border-ink/25 text-ink hover:border-ink hover:bg-blush/50",
+          "border border-ink/25 text-ink hover:border-ink hover:bg-marigold-tint/60",
         secondary:
-          "border border-ink/25 text-ink hover:border-ink hover:bg-blush/50",
-        ghost: "text-ink hover:text-coral",
+          "border border-ink/25 text-ink hover:border-ink hover:bg-marigold-tint/60",
+        ghost: "text-ink hover:text-berry",
       },
       size: {
         default: "px-6 py-3 text-[0.95rem]",

@@ -149,7 +149,7 @@ export function ActionPlan({
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-clay transition-colors hover:text-coral focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-clay transition-colors hover:text-berry focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset

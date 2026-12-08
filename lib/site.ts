@@ -1,3 +1,5 @@
-/** Site-wide constants. Swap BOOKING_URL for your real booking link. */
-export const BOOKING_URL = "https://soulful-labs-website.onrender.com/contact";
+/** Site-wide constants. */
+export const SITE_URL = "https://soulfullabs.ai/";
+export const BOOKING_URL = "https://soulfullabs.ai/";
 export const SITE_NAME = "Soulful Labs";
+export const TAGLINE = "From expertise to ecosystem.";

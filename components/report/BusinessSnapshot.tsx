@@ -70,11 +70,11 @@ export function BusinessSnapshot({
                   className={cn(
                     "flex flex-1 flex-col items-center gap-1.5 rounded-xl border py-3 transition-all",
                     active
-                      ? "border-coral/50 bg-blush/30 shadow-[0_10px_26px_-14px_rgba(242,132,130,0.7)]"
+                      ? "border-coral/50 bg-blush/30 shadow-[0_10px_26px_-14px_rgba(246,178,28,0.7)]"
                       : "border-hairline bg-cream opacity-60"
                   )}
                 >
-                  <Icon className={cn("h-5 w-5", active ? "text-coral" : "text-clay")} />
+                  <Icon className={cn("h-5 w-5", active ? "text-berry" : "text-clay")} />
                   <span
                     className={cn(
                       "text-[11px] font-semibold",
@@ -174,7 +174,7 @@ export function BusinessSnapshot({
         >
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 text-[#c88a2e]" />
+              <AlertTriangle className="h-4 w-4 text-[#a05a00]" />
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-clay">
                 Bottlenecks
               </p>
@@ -191,7 +191,7 @@ export function BusinessSnapshot({
 export function SectionHeader({ index, title }: { index: string; title: string }) {
   return (
     <div className="mb-4 flex items-center gap-3">
-      <span className="text-xs font-bold tabular-nums text-coral">{index}</span>
+      <span className="text-xs font-bold tabular-nums text-berry">{index}</span>
       <h2 className="font-display text-2xl font-semibold tracking-tight text-ink">
         {title}
       </h2>

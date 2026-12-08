@@ -35,7 +35,7 @@ export function QuickWins({
           </h2>
         </div>
         <span
-          className="rounded-full bg-sage/15 px-3 py-1 text-xs font-semibold text-[#4d6b62]"
+          className="rounded-full bg-sage/15 px-3 py-1 text-xs font-semibold text-[#8a1f5a]"
           aria-live="polite"
         >
           {done} of {actions.length} done

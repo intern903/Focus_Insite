@@ -17,7 +17,7 @@ export function RecommendedService({ service }: { service: Service }) {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-3xl p-[1.5px] bg-[linear-gradient(120deg,#f28482,#f6bd60,#84a59d)]"
+        className="relative overflow-hidden rounded-3xl p-[1.5px] bg-[linear-gradient(120deg,#8a1f5a,#f6b21c,#8a1f5a)]"
       >
         <div className="relative overflow-hidden rounded-[calc(1.5rem-1.5px)] bg-warm-white p-6 sm:p-8">
           {/* warm glow accents */}
@@ -40,7 +40,7 @@ export function RecommendedService({ service }: { service: Service }) {
               {Array.isArray(service.why) && service.why.length > 0 && (
                 <div className="mt-4 max-w-xl rounded-2xl border border-hairline bg-cream/70 p-4">
                   <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-clay">
-                    <Target className="h-3.5 w-3.5 text-coral" />
+                    <Target className="h-3.5 w-3.5 text-berry" />
                     Why this one
                   </p>
                   <ul className="space-y-1.5">

@@ -32,7 +32,7 @@ export class SectionBoundary extends React.Component<
       return (
         <div className="rounded-2xl border border-hairline bg-warm-white p-5">
           <p className="flex items-center gap-2 text-sm text-clay">
-            <AlertTriangle className="h-4 w-4 text-[#c88a2e]" />
+            <AlertTriangle className="h-4 w-4 text-[#a05a00]" />
             We couldn&apos;t load the <strong className="font-semibold">{this.props.name}</strong> section.
             The rest of your report is below.
           </p>

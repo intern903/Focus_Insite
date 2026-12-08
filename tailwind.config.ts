@@ -15,38 +15,50 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // ── Soulful Labs brand palette (the warm five + neutrals) ──
-        cream: "#f7ede2",
-        "cream-deep": "#efe3d4",
-        coral: "#f28482",
-        amber: "#f6bd60",
-        blush: "#f5cac3",
-        sage: "#84a59d",
-        "sage-bright": "#9dbcb2",
-        teal: "#84a59d",
-        "teal-bright": "#9dbcb2",
-        ink: "#2b211b",
-        "ink-soft": "#3a2f27",
-        clay: "#5a4a42",
-        "warm-white": "#fffdfa",
-        hairline: "#e4d9cc",
-        sand: "#e4d9cc",
+        // ── Soulful Labs official palette (Berry & Marigold direction) ──
+        cream: "#FAF0E0",
+        "cream-deep": "#F3E4CC",
+        plum: "#5C1840",
+        "plum-soft": "#EBD9E2",
+        berry: "#8A1F5A",
+        "berry-light": "#C2578F",
+        marigold: "#F6B21C",
+        "marigold-tint": "#FCE9B8",
+        "pill-cream": "#FFF4DC",
+        ink: "#1A0F16",
+        "ink-soft": "#3F2C38",
+        soft: "#3F2C38",
+        muted: "#6A5560",
+        paper: "#FFFDF8",
+        sand: "#F3E4CC",
+        line: "#E6D8C2",
+        hairline: "#E6D8C2",
+        "warm-white": "#FFFDF8",
+        clay: "#6A5560",
+        // Back-compat aliases so existing utilities restyle on-brand:
+        coral: "#F6B21C", // primary action → marigold
+        amber: "#F6BF3C", // caution → marigold family
+        blush: "#FCE9B8", // soft fill → marigold tint
+        sage: "#8A1F5A", // positive/accent → berry
+        "sage-bright": "#C2578F",
+        teal: "#8A1F5A",
+        "teal-bright": "#C2578F",
       },
       borderRadius: {
         "3xl": "1.75rem",
         "2xl": "1.25rem",
       },
       fontFamily: {
-        sans: ["var(--font-instrument)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "Times New Roman", "serif"],
       },
       transitionTimingFunction: {
         "out-soft": "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       boxShadow: {
-        lift: "0 24px 48px -16px rgb(43 33 27 / 0.14)",
-        card: "0 1px 2px rgb(43 33 27 / 0.04), 0 12px 32px -12px rgb(43 33 27 / 0.1)",
-        coral: "0 8px 24px -10px rgba(242,132,130,0.7)",
+        lift: "0 24px 48px -16px rgb(26 15 22 / 0.16)",
+        card: "0 1px 2px rgb(26 15 22 / 0.05), 0 12px 32px -12px rgb(26 15 22 / 0.12)",
+        coral: "0 8px 24px -10px rgba(246,178,28,0.55)",
       },
       keyframes: {
         "drift-a": {

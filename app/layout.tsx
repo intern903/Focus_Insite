@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Fraunces, Outfit } from "next/font/google";
 import "./globals.css";
 
 /*
- * Display font: Fraunces — warm, characterful serif (the "soulful" part).
- * Body font: Instrument Sans — clean, precise (the "labs" part).
+ * Display: Fraunces (bold italic) — the warm, considered headline voice.
+ * Body/UI: Outfit — the logo, body and everything you click.
  */
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -14,16 +14,17 @@ const fraunces = Fraunces({
   axes: ["opsz", "SOFT", "WONK"],
 });
 
-const instrument = Instrument_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-outfit",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Soulful Labs — Business Advisor",
+  title: "Soulful Labs — Vision Command Center",
   description:
-    "A business-first AI studio. Turn your website into a warm, actionable growth plan in 30 seconds.",
+    "From expertise to ecosystem. See where your business is today — and everywhere it could go.",
 };
 
 export default function RootLayout({
@@ -34,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrument.variable}`}
+      className={`${fraunces.variable} ${outfit.variable}`}
     >
       <body className="min-h-screen font-sans">{children}</body>
     </html>

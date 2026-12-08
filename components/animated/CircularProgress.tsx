@@ -56,8 +56,8 @@ export function CircularProgress({
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f28482" />
-            <stop offset="100%" stopColor="#f6bd60" />
+            <stop offset="0%" stopColor="#8a1f5a" />
+            <stop offset="100%" stopColor="#f6b21c" />
           </linearGradient>
         </defs>
         <circle

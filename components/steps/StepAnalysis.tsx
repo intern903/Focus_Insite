@@ -97,7 +97,7 @@ export function StepAnalysis({
       {/* Orb */}
       <div className="relative mb-10 flex h-40 w-40 items-center justify-center">
         <motion.div
-          className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(246,189,96,0.5),transparent_70%)] blur-xl"
+          className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(246,178,28,0.5),transparent_70%)] blur-xl"
           animate={reduce ? undefined : { scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         />
@@ -119,7 +119,7 @@ export function StepAnalysis({
               exit={{ scale: 0.4, opacity: 0, rotate: 20 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Active className="h-9 w-9 text-coral" />
+              <Active className="h-9 w-9 text-berry" />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -170,7 +170,7 @@ export function StepAnalysis({
             >
               <Eye className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
               <span>
-                <span className="font-semibold text-[#4d6b62]">Found:</span> {foundLine}
+                <span className="font-semibold text-[#8a1f5a]">Found:</span> {foundLine}
               </span>
             </motion.div>
           )}

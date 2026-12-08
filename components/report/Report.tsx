@@ -99,7 +99,7 @@ export function Report({
       {/* Action bar (not captured) */}
       <div className="no-print mb-4 flex items-center justify-end gap-2">
         {example && (
-          <span className="mr-auto rounded-full border border-amber/50 bg-amber/15 px-3 py-1 text-xs font-semibold text-[#976a12]">
+          <span className="mr-auto rounded-full border border-amber/50 bg-amber/15 px-3 py-1 text-xs font-semibold text-[#8a5a00]">
             Example report
           </span>
         )}
@@ -137,7 +137,7 @@ export function Report({
                 <h1 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                   {report.business.name}
                 </h1>
-                <span className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-sage/15 px-2 py-0.5 text-[10px] font-semibold text-[#4d6b62]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-sage/40 bg-sage/15 px-2 py-0.5 text-[10px] font-semibold text-[#8a1f5a]">
                   <span className="h-1.5 w-1.5 rounded-full bg-sage" />
                   Analyzed
                 </span>
@@ -146,7 +146,7 @@ export function Report({
                 href={domainHref}
                 target="_blank"
                 rel="noreferrer"
-                className="ink-underline mt-0.5 inline-flex items-center gap-1.5 text-sm text-clay transition-colors hover:text-coral"
+                className="ink-underline mt-0.5 inline-flex items-center gap-1.5 text-sm text-clay transition-colors hover:text-berry"
               >
                 <Globe className="h-3.5 w-3.5" />
                 {report.business.domain}
@@ -164,7 +164,7 @@ export function Report({
 
         {!report.basis.readable && (
           <div className="flex items-start gap-2.5 rounded-2xl border border-amber/40 bg-amber/10 px-4 py-3">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#c88a2e]" aria-hidden="true" />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#a05a00]" aria-hidden="true" />
             <p className="text-sm leading-snug text-ink/90">
               We couldn&apos;t read much from this site, so this report relies on your
               answers. Add a reachable public URL for site-specific evidence.

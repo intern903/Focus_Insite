@@ -10,20 +10,20 @@
     scroll-behavior: smooth;
   }
   body {
-    background-color: #f7ede2; /* cream */
-    color: #2b211b; /* ink */
-    font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+    background-color: #faf0e0; /* cream */
+    color: #1a0f16; /* ink */
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
   ::selection {
-    background: color-mix(in srgb, #f28482 30%, transparent);
+    background: color-mix(in srgb, #f6b21c 40%, transparent);
   }
   :focus-visible {
-    outline: 2px solid #84a59d;
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 3px solid #f6b21c;
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 
   /* Fraunces display character: warm, soft, with italic accent words via <em> */
@@ -45,45 +45,47 @@
 @layer utilities {
   /* Soul gradient TEXT for light (cream) backgrounds: deepened coral → burnt
      amber so it stays legible as a large display accent. Headings only. */
+  /* Headline accent on cream: deep plum → berry (both brand, both legible). */
   .text-gradient {
-    background: linear-gradient(100deg, #c85a4f 10%, #9c6a12 90%);
+    background: linear-gradient(100deg, #5c1840 10%, #8a1f5a 92%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  /* Full-brightness coral → amber for dark surfaces. */
+  /* Bright berry → marigold for deep-plum (dark) grounds. */
   .text-gradient-bright {
-    background: linear-gradient(100deg, #f28482 10%, #f6bd60 90%);
+    background: linear-gradient(100deg, #c2578f 6%, #f6b21c 94%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+  /* The soul gradient surface: Dot (berry) → Dash (marigold). */
   .bg-brand-gradient {
-    background-image: linear-gradient(100deg, #f28482, #f6bd60);
+    background-image: linear-gradient(100deg, #8a1f5a, #f6b21c);
   }
   .bg-calm-gradient {
     background-image: linear-gradient(
       170deg,
-      color-mix(in srgb, #84a59d 22%, #f7ede2),
-      #f7ede2
+      color-mix(in srgb, #8a1f5a 14%, #faf0e0),
+      #faf0e0
     );
   }
 
-  /* Soft radial glow used behind heroes */
+  /* Soft radial glow used behind heroes (berry / marigold / plum) */
   .hero-glow {
     background:
-      radial-gradient(42rem 42rem at 18% 22%, rgb(242 132 130 / 0.22), transparent 62%),
-      radial-gradient(38rem 38rem at 82% 12%, rgb(246 189 96 / 0.24), transparent 60%),
-      radial-gradient(46rem 46rem at 62% 88%, rgb(132 165 157 / 0.16), transparent 62%);
+      radial-gradient(42rem 42rem at 18% 22%, rgb(138 31 90 / 0.18), transparent 62%),
+      radial-gradient(38rem 38rem at 82% 12%, rgb(246 178 28 / 0.22), transparent 60%),
+      radial-gradient(46rem 46rem at 62% 88%, rgb(92 24 64 / 0.14), transparent 62%);
   }
 
   /* Warm surfaces */
   .surface-card {
-    background: #fffdfa;
-    border: 1px solid #e4d9cc;
+    background: #fffdf8;
+    border: 1px solid #e6d8c2;
     box-shadow:
-      0 1px 2px rgb(43 33 27 / 0.04),
-      0 12px 32px -12px rgb(43 33 27 / 0.1);
+      0 1px 2px rgb(26 15 22 / 0.05),
+      0 12px 32px -12px rgb(26 15 22 / 0.12);
   }
   .card-hover {
     transition:
@@ -93,8 +95,41 @@
   }
   .card-hover:hover {
     transform: translateY(-5px);
-    border-color: color-mix(in srgb, #f28482 45%, #e4d9cc);
-    box-shadow: 0 24px 48px -16px rgb(43 33 27 / 0.16);
+    border-color: color-mix(in srgb, #8a1f5a 40%, #e6d8c2);
+    box-shadow: 0 24px 48px -16px rgb(26 15 22 / 0.18);
+  }
+
+  /* ── Command Center (deep-plum "dark ground" per brand) ── */
+  .command-bg {
+    background-color: #3c0f2a;
+    background-image:
+      radial-gradient(60% 55% at 50% 42%, rgba(246, 178, 28, 0.12), transparent 60%),
+      radial-gradient(45% 45% at 12% 8%, rgba(194, 87, 143, 0.16), transparent 62%),
+      radial-gradient(50% 50% at 92% 95%, rgba(246, 178, 28, 0.1), transparent 60%),
+      linear-gradient(180deg, #4a1234, #35102a);
+  }
+  .cc-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 244, 220, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 244, 220, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(75% 65% at 50% 45%, #000 50%, transparent 100%);
+    -webkit-mask-image: radial-gradient(75% 65% at 50% 45%, #000 50%, transparent 100%);
+  }
+  .cc-panel {
+    background: linear-gradient(180deg, rgba(255, 244, 220, 0.07), rgba(255, 244, 220, 0.03));
+    border: 1px solid rgba(255, 244, 220, 0.14);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+  }
+  .cc-chip {
+    border: 1px solid rgba(246, 178, 28, 0.4);
+    background: rgba(246, 178, 28, 0.12);
+    color: #f6b21c;
   }
 
   /* Film grain overlay for warm depth */
@@ -124,7 +159,7 @@
     right: 0;
     bottom: -0.28em;
     height: 4px;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='4'%20viewBox='0%200%2028%204'%3E%3Cpath%20d='M0%202%20Q3.5%200%207%202%20T14%202%20T21%202%20T28%202'%20fill='none'%20stroke='%23F28482'%20stroke-width='1.6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='28'%20height='4'%20viewBox='0%200%2028%204'%3E%3Cpath%20d='M0%202%20Q3.5%200%207%202%20T14%202%20T21%202%20T28%202'%20fill='none'%20stroke='%238A1F5A'%20stroke-width='1.6'/%3E%3C/svg%3E");
     background-size: 28px 4px;
     background-repeat: repeat-x;
     transform: scaleX(0);
@@ -146,13 +181,13 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, #84a59d 55%, #e4d9cc);
+  background: color-mix(in srgb, #8a1f5a 50%, #e6d8c2);
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #84a59d;
+  background: #8a1f5a;
   background-clip: content-box;
 }
 
@@ -169,15 +204,15 @@
   background: none !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
-  color: #c85a4f !important;
-  -webkit-text-fill-color: #c85a4f !important;
+  color: #8a1f5a !important;
+  -webkit-text-fill-color: #8a1f5a !important;
 }
 
 /* Keep the accent-italic weight while solid */
 .pdf-capturing .text-gradient em,
 .pdf-capturing .text-gradient-bright em {
-  color: #c85a4f !important;
-  -webkit-text-fill-color: #c85a4f !important;
+  color: #8a1f5a !important;
+  -webkit-text-fill-color: #8a1f5a !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

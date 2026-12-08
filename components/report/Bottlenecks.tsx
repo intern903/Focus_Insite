@@ -95,7 +95,7 @@ function BottleneckRow({ b }: { b: Bottleneck }) {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="ink-underline inline-flex items-center gap-1 text-sm font-medium text-coral"
+                className="ink-underline inline-flex items-center gap-1 text-sm font-medium text-berry"
               >
                 Fix this with {b.serviceName}
                 <ArrowRight className="h-3.5 w-3.5" />

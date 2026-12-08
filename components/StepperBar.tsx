@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import StarMark from "@/components/StarMark";
+import { SoulWordmark } from "@/components/Logo";
 import { cn } from "@/lib/utils";
 
 const STEPS = ["Website", "Business", "Analysis", "Report"];
@@ -12,11 +12,8 @@ export function StepperBar({ current }: { current: number }) {
   return (
     <div className="no-print sticky top-0 z-40 border-b border-hairline bg-cream/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-5xl items-center gap-4 px-5 py-3.5">
-        <div className="flex items-center gap-2.5 pr-2">
-          <StarMark className="h-8 w-8 shrink-0" />
-          <span className="hidden font-display text-lg font-semibold tracking-tight text-ink sm:block">
-            Soulful&nbsp;Labs
-          </span>
+        <div className="flex items-center pr-2">
+          <SoulWordmark style={{ fontSize: "20px" }} />
         </div>
 
         <div className="relative flex flex-1 items-center justify-between">
@@ -42,9 +39,9 @@ export function StepperBar({ current }: { current: number }) {
                   className={cn(
                     "flex h-7 w-7 items-center justify-center rounded-full border text-[11px] font-semibold transition-colors",
                     done
-                      ? "border-transparent bg-brand-gradient text-ink shadow-[0_6px_18px_-8px_rgba(242,132,130,0.7)]"
+                      ? "border-transparent bg-brand-gradient text-ink shadow-[0_6px_18px_-8px_rgba(246,178,28,0.7)]"
                       : active
-                        ? "border-transparent bg-coral text-ink shadow-[0_6px_18px_-8px_rgba(242,132,130,0.7)]"
+                        ? "border-transparent bg-coral text-ink shadow-[0_6px_18px_-8px_rgba(246,178,28,0.7)]"
                         : "border-hairline bg-warm-white text-clay"
                   )}
                 >
@@ -53,7 +50,7 @@ export function StepperBar({ current }: { current: number }) {
                 <span
                   className={cn(
                     "hidden text-[11px] font-medium transition-colors sm:block",
-                    active ? "text-ink" : done ? "text-coral" : "text-clay"
+                    active ? "text-ink" : done ? "text-berry" : "text-clay"
                   )}
                 >
                   {label}

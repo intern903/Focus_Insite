@@ -104,7 +104,7 @@ export function StepUrl({
       </motion.div>
 
       {touched && !valid && (
-        <p className="mt-3 text-sm text-coral">
+        <p className="mt-3 text-sm text-berry">
           Enter a valid website or profile URL to continue.
         </p>
       )}
@@ -117,7 +117,7 @@ export function StepUrl({
           initial="hidden"
           animate="show"
           onClick={onExample}
-          className="ink-underline mt-5 text-sm font-medium text-clay transition-colors hover:text-coral"
+          className="ink-underline mt-5 text-sm font-medium text-clay transition-colors hover:text-berry"
         >
           See an example report →
         </motion.button>
@@ -131,10 +131,10 @@ export function StepUrl({
         className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-clay"
       >
         <span className="inline-flex items-center gap-1.5">
-          <Globe className="h-4 w-4 text-coral" /> Reads your homepage &amp; profile
+          <Globe className="h-4 w-4 text-berry" /> Reads your homepage &amp; profile
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Zap className="h-4 w-4 text-amber" /> ~30 seconds, no signup
+          <Zap className="h-4 w-4 text-berry" /> ~30 seconds, no signup
         </span>
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="h-4 w-4 text-sage" /> 3 growth moves + action plan

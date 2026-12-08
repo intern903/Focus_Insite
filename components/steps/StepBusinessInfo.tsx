@@ -136,7 +136,7 @@ export function StepBusinessInfo({
                   className={cn(
                     "rounded-full border px-4 py-2 text-sm font-medium transition-all",
                     active
-                      ? "border-transparent bg-coral text-ink shadow-[0_8px_20px_-10px_rgba(242,132,130,0.7)]"
+                      ? "border-transparent bg-coral text-ink shadow-[0_8px_20px_-10px_rgba(246,178,28,0.7)]"
                       : "border-hairline bg-cream text-clay hover:border-coral/40 hover:text-ink"
                   )}
                 >
@@ -171,7 +171,7 @@ export function StepBusinessInfo({
                     className={cn(
                       "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
                       active
-                        ? "bg-coral/20 text-coral"
+                        ? "bg-coral/20 text-berry"
                         : "bg-warm-white text-clay group-hover:text-ink"
                     )}
                   >
