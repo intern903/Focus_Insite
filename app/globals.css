@@ -131,6 +131,32 @@
     background: rgba(246, 178, 28, 0.12);
     color: #f6b21c;
   }
+}
+
+/* Command-center connector flow + orbit (top-level for keyframes) */
+@keyframes cc-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.cc-line {
+  stroke-dasharray: 2 6;
+  animation: cc-flow 1.6s linear infinite;
+}
+@keyframes cc-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cc-orbit {
+  animation: cc-orbit 40s linear infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-line,
+  .cc-orbit {
+    animation: none;
+  }
 
   /* Film grain overlay for warm depth */
   .grain {

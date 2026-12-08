@@ -11,6 +11,7 @@ import { ActionPlan } from "./ActionPlan";
 import { GrowthOpportunities } from "./GrowthOpportunities";
 import { RecommendedService } from "./RecommendedService";
 import { SectionBoundary } from "./SectionBoundary";
+import { CommandCenter } from "@/components/vision/CommandCenter";
 import { buildShareUrl, exportToPdf } from "@/lib/export";
 import { useCheckedActions } from "@/lib/useCheckedActions";
 import { simulate } from "@/lib/score";
@@ -161,6 +162,14 @@ export function Report({
             <span className="text-xs text-clay/70">Soulful Labs · Business Advisor</span>
           </div>
         </motion.header>
+
+        {/* Interactive showcase — lives on screen and in shared links; the PDF
+            stays a clean document, so it's excluded from the capture. */}
+        <div className="no-print">
+          <SectionBoundary name="vision command center">
+            <CommandCenter report={report} />
+          </SectionBoundary>
+        </div>
 
         {!report.basis.readable && (
           <div className="flex items-start gap-2.5 rounded-2xl border border-amber/40 bg-amber/10 px-4 py-3">

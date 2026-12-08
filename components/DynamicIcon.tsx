@@ -16,6 +16,13 @@ import {
   Users,
   Network,
   Zap,
+  Store,
+  ShoppingBag,
+  Package,
+  Factory,
+  Plane,
+  Crown,
+  Compass,
   type LucideIcon,
 } from "lucide-react";
 
@@ -35,6 +42,13 @@ const MAP: Record<string, LucideIcon> = {
   Users,
   Network,
   Zap,
+  Store,
+  ShoppingBag,
+  Package,
+  Factory,
+  Plane,
+  Crown,
+  Compass,
 };
 
 // Case-insensitive index so "workflow"/"Workflow"/"WORKFLOW" all resolve.
