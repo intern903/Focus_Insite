@@ -209,12 +209,25 @@ export function normalizeReport(
   const fbSnap = fallback.snapshot;
   const biz = (r.business ?? {}) as Record<string, unknown>;
   const basis = (r.basis ?? {}) as Record<string, unknown>;
+  const meta = (r.meta ?? {}) as Record<string, unknown>;
+  const fbMeta = fallback.meta ?? {
+    industry: "",
+    industryOther: "",
+    businessType: "",
+    goal: "",
+  };
 
   return {
     business: {
       name: str(biz.name, fallback.business.name),
       domain: str(biz.domain, fallback.business.domain),
       url: str(biz.url, fallback.business.url),
+    },
+    meta: {
+      industry: str(meta.industry, fbMeta.industry),
+      industryOther: str(meta.industryOther, fbMeta.industryOther || ""),
+      businessType: str(meta.businessType, fbMeta.businessType),
+      goal: str(meta.goal, fbMeta.goal),
     },
     snapshot: {
       stage: oneOf(

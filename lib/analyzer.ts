@@ -861,6 +861,12 @@ export function analyze(
 
   return {
     business,
+    meta: {
+      industry: input.industry || "",
+      industryOther: input.industryOther || "",
+      businessType: input.businessType || "",
+      goal: input.goal || "",
+    },
     snapshot,
     actions: actionsFor(bottlenecks),
     opportunities: pickOpportunities(input, signals),

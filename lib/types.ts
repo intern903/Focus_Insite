@@ -98,8 +98,16 @@ export interface SiteBasis {
   observed: string[]; // real things found on the site (loading + evidence)
 }
 
+export interface ReportMeta {
+  industry: string;
+  industryOther?: string;
+  businessType: string;
+  goal: string;
+}
+
 export interface AnalysisReport {
   business: { name: string; domain: string; url: string };
+  meta: ReportMeta;
   snapshot: Snapshot;
   actions: Action[];
   opportunities: Opportunity[];
